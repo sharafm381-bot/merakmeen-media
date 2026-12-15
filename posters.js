@@ -1,5 +1,3 @@
-/* posters.js — بيبدّل أغلفة الفيديو القديمة (المستضافة على jsDelivr) بالنسخ الجديدة
-   اللي على استضافة الموقع. الماب هنا، وأي غلاف جديد يتضاف بنفس الشكل. */
 (function () {
   var HOST = "https://github.com/sharafm381-bot/merakmeen-media/releases/download/media/";
   var MAP = {};

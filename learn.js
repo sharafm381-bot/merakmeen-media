@@ -1,26 +1,16 @@
-/* مراكمين بكالوريا — الملخصات + الأسئلة + أخطائي + النقاط + الدعوات
-   كل حاجة هنا محلية على المتصفح (localStorage). مفيش سيرفر ولا حساب. */
-
 (function () {
   "use strict";
-
-  /* المحتوى الكبير (content.js) بيتحمّل بس لما الطالب يفتح الملخصات أو الأسئلة.
-     الشاشة الأولى مش محتاجاه، وده بيوفر أكتر من ٥٠ كيلو على أول تحميل. */
   var C = null;
   var SUBJECTS = [];
   var byKey = {};
-
   function syncContent() {
     C = window.MK_CONTENT || null;
     SUBJECTS = (C && C.subjects) || [];
     byKey = {};
     SUBJECTS.forEach(function (s) { byKey[s.key] = s; });
   }
-
-  /* المحتوى مقسوم: فهرس صغير (c/index.json) + ملف لكل مادة (c/<key>.json) */
   var PART = {};
   var VERSION = (window.BUILD || "v1");
-
   function loadJSON(url, cb, fail) {
     var done = false;
     function ok(d) { if (done) return; done = true; cb(d); }
@@ -41,7 +31,6 @@
       x.send();
     } catch (e) { no(); }
   }
-
   function applyIndex(idx) {
     var M = window.MK_CONTENT || (window.MK_CONTENT = {});
     M.notice = idx.notice || null;
@@ -54,7 +43,6 @@
     M.subjects = idx.subjects || [];
     syncContent();
   }
-
   function loadFull(cb) {
     var sc = document.createElement("script");
     sc.src = "content.js?v=" + (window.BUILD || Date.now());
@@ -63,7 +51,6 @@
     sc.onerror = function () { cb(); };
     document.head.appendChild(sc);
   }
-
   function needContent(cb) {
     if (window.MK_CONTENT && window.MK_CONTENT.subjects && window.MK_CONTENT.subjects.length) { syncContent(); cb(); return; }
     window.__mkQ = window.__mkQ || [];
@@ -77,12 +64,8 @@
       q.forEach(function (f) { try { f(); } catch (e) {} });
       document.dispatchEvent(new CustomEvent("mk:content"));
     }
-    /* الفهرس الخفيف الأول (c/idx.json) — نفس بيانات المواد والدروس من غير نصوص النقاط،
-       عشان فتح «الملخصات» ميجيبش ملف كبير. النصوص الكاملة بتيجي من c/<key>.json.
-       لو مش موجود، بنرجع للفهرس الكامل، وبعده content.js كآخر حل. */
     loadFull(flush);
   }
-
   function needSubject(key, cb) {
     if (!key) { cb(); return; }
     if (PART[key]) { cb(); return; }
@@ -104,8 +87,6 @@
         if (d && d.essayByLesson) {
           M.essayByLesson = M.essayByLesson || {};
           M.essayByLesson[key] = d.essayByLesson;
-          /* بنوك الأسئلة بتيجي درس درس. لو مفيش قايمة مسطحة، بنبنيها بترتيب الدروس
-             عشان قسم «أسئلة مقالية» في صفحة الأسئلة ميفضلش فاضي. */
           if (!d.essay) {
             var flat = [];
             Object.keys(d.essayByLesson).sort(function (a, b) { return (+a) - (+b); }).forEach(function (li) {
@@ -121,7 +102,6 @@
       }, function () { PART[key] = true; cb(); });
     });
   }
-
   function fillContactLessons() {
     var sel = document.getElementById("contact-lesson");
     if (!sel) return;
@@ -146,39 +126,31 @@
     var t = e.target && e.target.closest ? e.target.closest('[data-go="contact"]') : null;
     if (t) fillContactLessons();
   });
-  /* لو الطالب غيّر مساره، قايمة دروس «اتصل بنا» تتبني من جديد على مواده الجديدة */
   document.addEventListener("mk:choice", function () {
     var sel = document.getElementById("contact-lesson");
     if (sel) sel.removeAttribute("data-filled");
   });
-
   document.addEventListener("mk:content", function () {
     try {
       if (document.body && document.body.dataset.view === "material") renderMaterial(matState.key);
     } catch (e) {}
   });
-
   window.MKNeedContent = needContent;
   window.MKNeedSubject = needSubject;
-
   var PKEY = "merakmeen-progress";
   var CKEY = "merakmeen-choice";
-
   var CORE_KEYS = ["ar", "hist", "en", "fin"];
   var ELECTIVE_SUBJECT = { physics: "phy", math: "math", chem: "chem", prog: "prog", psych: "psych", lang2: null, acc: "acc", mgmt: "mgmt", it2: "it2", de2: "de2", fr2: "fr2" };
   var ELECTIVE_NAME = {
     physics: "فيزياء", math: "رياضيات", chem: "كيمياء", prog: "برمجة وذكاء اصطناعي",
     psych: "علم نفس", lang2: "لغة أجنبية ثانية", acc: "محاسبة", mgmt: "إدارة أعمال", it2: "إيطالي", de2: "ألماني", fr2: "فرنساوي"
   };
-
   var AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; }); }
-
   function today() {
     var d = new Date();
     return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   }
-
   function load() {
     var base = { points: 0, correct: {}, wrong: {}, done: {}, streak: { last: null, count: 0 }, invites: 0, code: null };
     try {
@@ -196,12 +168,8 @@
     } catch (e) {}
     return base;
   }
-
   var S = load();
-
   function save() { try { localStorage.setItem(PKEY, JSON.stringify(S)); } catch (e) {} }
-
-  /* بعض الصفحات (المكتبة) بتخزّن مفتاح المادة (phy) بدل مفتاح التخصص (physics) — بنوحّدهم هنا */
   var SUBJ2ELEC = { phy: "physics", math: "math", chem: "chem", prog: "prog", psych: "psych",
                     acc: "acc", mgmt: "mgmt", it2: "it2", de2: "de2", fr2: "fr2" };
   function choice() {
@@ -217,8 +185,6 @@
     } catch (e) {}
     return null;
   }
-
-  /* المواد اللي بتظهر للطالب: الأساسية + تخصصه */
   function activeKeys() {
     var ch = choice();
     if (!ch) return SUBJECTS.map(function (s) { return s.key; });
@@ -227,16 +193,14 @@
     if (ek && byKey[ek] && keys.indexOf(ek) === -1) keys.push(ek);
     return keys;
   }
-
   function electiveGap() {
     var ch = choice();
     if (!ch) return null;
-    if (!SUBJECTS.length) return null;   /* المحتوى لسه ماوصلش — مش معنى إن المادة مش موجودة */
+    if (!SUBJECTS.length) return null;
     var ek = ELECTIVE_SUBJECT[ch.elective];
     if (ek && byKey[ek]) return null;
     return ELECTIVE_NAME[ch.elective] || null;
   }
-
   function activeSubjects() {
     var keys = activeKeys();
     var out = SUBJECTS.filter(function (s) { return keys.indexOf(s.key) !== -1; });
@@ -246,16 +210,12 @@
     }
     return out;
   }
-
-  /* مواد الطالب بس: الأساسية + تخصصه. مفيش قائمة لكل مواد المدرسة في أي شاشة. */
   function ownList() {
     if (!choice()) {
       return SUBJECTS.filter(function (s) { return CORE_KEYS.indexOf(s.key) !== -1; });
     }
     return activeSubjects();
   }
-
-  /* قائمة المواد للاختيار: كل المواد اللي عليها محتوى، ومواد الطالب الأول */
   function pickSubjects() {
     var own = activeKeys();
     var have = SUBJECTS.slice();
@@ -268,16 +228,12 @@
     });
     return have.concat(gap);
   }
-
   function correctCount() { return Object.keys(S.correct).length; }
   function wrongKeys(subjectKey) {
     return Object.keys(S.wrong)
       .filter(function (k) { return !subjectKey || k.indexOf(subjectKey + ":") === 0; })
       .sort(function (a, b) { return (S.wrong[a].at || 0) - (S.wrong[b].at || 0); });
   }
-  /* أسئلة المادة نفسها بس (مفتاحها "مادة:رقم السؤال"). أسئلة الدروس مفتاحها
-     "مادة:Lرقم الدرس:رقم السؤال" وبتتراجع في قسم أسئلة الدروس، مش هنا. */
-  /* أخطاء أسئلة الدروس — مفتاحها "مادة:Lرقم:رقم" */
   function lessonWrongKeys(subjectKey) {
     return wrongKeys(subjectKey).filter(function (k) { return k.split(":").length === 3; });
   }
@@ -289,14 +245,12 @@
   function plainWrongKeys(subjectKey) {
     return wrongKeys(subjectKey).filter(function (k) { return k.split(":").length === 2; });
   }
-
   function level() {
     if (!C || !C.levels) return { now: { name: "مبتدئ" } };
     var out = C.levels[0];
     C.levels.forEach(function (l) { if (S.points >= l.min) out = l; });
     return { now: out };
   }
-
   function badges() {
     var has = [];
     if (correctCount() >= 1) has.push("first");
@@ -310,20 +264,15 @@
     if (allPerfect) has.push("perfect");
     return has;
   }
-
   function addPoints(n, why) {
     S.points += n; save(); renderHud();
     toast("+" + ar(n) + " نقطة" + (why ? " — " + why : ""));
   }
-
   function nextLevel() {
     if (!C || !C.levels) return null;
     for (var i = 0; i < C.levels.length; i++) { if (S.points < C.levels[i].min) return C.levels[i]; }
     return null;
   }
-
-  /* بيسجل إجابة سؤال في صفحة الدرس: ٢ نقطة للصح، والغلط بيتسجل من غير نقاط.
-     بيرجع false لو السؤال ده اتجاوب قبل كده، عشان مفيش نقاط مكررة. */
   window.MKAnswerResult = function (subj, lesson, qi, ok) {
     var id = subj + ":L" + lesson + ":" + qi;
     if (S.correct[id] || S.wrong[id]) return false;
@@ -335,7 +284,6 @@
     var lv = level(), nx = nextLevel();
     return { name: lv.now.name, note: lv.now.note || "", points: S.points, next: nx ? { name: nx.name, min: nx.min } : null };
   };
-
   function touchStreak() {
     var t = today();
     if (S.streak.last === t) return false;
@@ -347,7 +295,6 @@
     save();
     return true;
   }
-
   var CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   function makeCode() {
     var s = "MK-";
@@ -355,7 +302,6 @@
     return s;
   }
   if (!S.code) { S.code = makeCode(); save(); }
-
   var toastEl = null, toastTimer = null;
   function toast(msg) {
     if (!toastEl) {
@@ -369,13 +315,11 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2400);
   }
-
   function renderHud() {
     if (!C) return;
     var lv = level();
     setAll("[data-hud='points']", ar(S.points));
     setAll("[data-hud='streak']", ar(S.streak.count));
-    /* الوصف بيتغيّر مع الرقم: يوم واحد / يومين / أيام */
     var stN = S.streak.count || 0;
     var stLbl = stN === 1 ? "يوم ورا بعض" : (stN === 2 ? "يومين ورا بعض" : "أيام ورا بعض");
     Array.prototype.forEach.call(document.querySelectorAll("[data-hud='streak']"), function (el) {
@@ -394,17 +338,13 @@
       chip.title = "أيام متتابعة بتفتح الموقع فيها";
     }
   }
-
   function setAll(sel, val) {
     Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.textContent = val; });
   }
-
   function esc(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-
-  /* عزل التعبيرات الرياضية: تظهر بالترتيب المكتوب من الشمال لليمين */
   var MRE = /[A-Za-z0-9(√\-\u2212][A-Za-z0-9\s+\-\u2212×÷=^√πΔ°·²³⁴⁵⁶⁷⁸⁹⁰½¼¾.,:\/!|()\[\]{}]*[A-Za-z0-9)⁰¹²³⁴⁵⁶⁷⁸⁹]/g;
   function mx(str) {
     var t = String(str == null ? "" : str).replace(/[\u0660-\u0669]/g, function (d) {
@@ -428,28 +368,17 @@
     out += esc(t.slice(last));
     return out;
   }
-
-  /* ================= الملخصات ================= */
-
   var matState = { key: null };
-
-
-  /* ================= وضع التعديل (لصاحب الموقع بس) =================
-     التعديل هنا محلي على متصفحه، ومش بينشر حاجة. بيطلع ملف نصي صغير
-     بيتحفظ في مساحة العمل، وتقدر تبعته لمشرف المادة.
-     مفيش أي سر جوه الصفحة، فأي حد يفتح وضع التعديل مش بيقدر يغيّر الموقع. */
   var EKEY = "merakmeen-edits";
   function edits() { try { return JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (e) { return {}; } }
   function saveEdit(id, text) { var e = edits(); if (text && text.trim()) e[id] = text; else delete e[id]; localStorage.setItem(EKEY, JSON.stringify(e)); }
   function editOn() { return localStorage.getItem("merakmeen-edit") === "1"; }
-
   function toggleEdit() {
     var on = !editOn();
     localStorage.setItem("merakmeen-edit", on ? "1" : "0");
     toast(on ? "وضع التعديل اتفتح. دوس على أي سطر وعدّله." : "وضع التعديل اتقفل.");
     renderMaterial();
   }
-
   function exportEdits() {
     var e = edits();
     var keys = Object.keys(e);
@@ -462,7 +391,6 @@
     box.focus(); box.select();
     try { document.execCommand("copy"); toast("اتنسخ."); } catch (err) {}
   }
-
   function editBar() {
     if (!editOn()) return "";
     var n = Object.keys(edits()).length;
@@ -472,16 +400,13 @@
       '<button type="button" class="btn btn-small btn-ghost" data-edit-off="1">اقفل</button>' +
       '<textarea id="edit-out" class="edit-out" hidden rows="5" readonly></textarea></div>';
   }
-
   function lessonVideoCount(key, i) {
     var v = (window.MKParts && window.MKParts.videos) || {};
     var pre = key + ":" + i + ":";
     return Object.keys(v).filter(function (k) { return k.indexOf(pre) === 0; }).length;
   }
-
   function renderMaterial(key) {
     if (!SUBJECTS.length) {
-      /* لسه بنحمّل المحتوى: skeleton وبعدها نرسم تاني — مش بنطلع كارت «مفيش ملخصات» بالغلط */
       if (key) matState.key = key;
       var l0 = document.getElementById("mat-list");
       if (l0) {
@@ -516,8 +441,6 @@
       matState.key = pref || (own.length ? own[0].key : (SUBJECTS.length ? SUBJECTS[0].key : null));
     }
     if (matState.key && matState.key !== "__all" && matState.key !== "__gap" && !PART[matState.key]) {
-      /* المادة لسه مش محمّلة: نفضّي القايمة فورًا ونعرض skeleton باسم المادة الجديدة،
-         عشان الطالب ميشوفش دروس المادة اللي قبلها وهو فاكرها المادة الجديدة */
       var tk = matState.key, nm = "";
       subs.forEach(function (x) { if (x.key === tk) nm = x.name; });
       var tb = document.getElementById("mat-tabs");
@@ -543,7 +466,6 @@
     var s = null;
     subs.forEach(function (x) { if (x.key === matState.key) s = x; });
     if (!s) SUBJECTS.forEach(function (x) { if (x.key === matState.key) s = x; });
-
     var tabs = document.getElementById("mat-tabs");
     if (tabs) {
       tabs.innerHTML = "";
@@ -557,7 +479,6 @@
         tabs.appendChild(b);
       });
     }
-
     if (matState.key === "__all") {
       var extraAll = document.getElementById("mat-extra");
       if (extraAll) extraAll.innerHTML = "";
@@ -573,7 +494,6 @@
       }).join("");
       return;
     }
-
     var head = document.getElementById("mat-head");
     if (head) {
       head.innerHTML = s
@@ -582,14 +502,12 @@
           '<p class="mat-book">' + esc(s.book) + "</p>"
         : "";
     }
-
     window.__mkSubj = s || null;
     if (s && document.body.dataset.view === "material") {
       document.title = "ملخصات " + s.name + " لتانية بكالوريا — مراكمين بكالوريا";
       var _md = document.querySelector('meta[name="description"]');
       if (_md) _md.setAttribute("content", "ملخصات دروس " + s.name + " لتانية بكالوريا (الصف الثاني الثانوي) مكتوبة بكلامنا من " + (s.book || "كتب الوزارة") + "، بترتيب الكتاب ومع رقم صفحة كل درس.");
     }
-
     var gap = electiveGap();
     var gapEl = document.getElementById("mat-gap");
     if (gapEl) {
@@ -599,7 +517,6 @@
           "الملخصات والأسئلة بتاعتها لسه مش جاهزة — مش هنألفها من دماغنا. لما نقرا الكتاب الرسمي بتاعها هنضيفها هنا.";
       }
     }
-
     var list = document.getElementById("mat-list");
     if (!list) return;
     list.innerHTML = "";
@@ -617,7 +534,6 @@
         '<p class="mat-gap-note">لو عايزها بسرعة، كلّم مشرف المادة.</p></article>';
       return;
     }
-
     s.lessons.forEach(function (L, i) {
       var id = s.key + ":" + i;
       var done = !!S.done[id];
@@ -636,7 +552,6 @@
         '<span class="lr-marks">' + marks + '<span class="lr-go">›</span>';
       list.appendChild(a);
     });
-
     var extra = document.getElementById("mat-extra");
     if (extra) {
       var h = "";
@@ -650,16 +565,11 @@
     }
     renderHud();
   }
-
-  /* ================= الأسئلة + أخطائي ================= */
-
   var Q = { key: null, mode: "all", i: 0, roundCorrect: 0, answered: false };
-
   function quizKeys() {
     var subs = ownList().filter(function (s) { return !s.gapOnly; });
     return subs.map(function (s) { return s.key; });
   }
-
   function currentList() {
     var all = C.quiz[Q.key] || [];
     if (Q.mode === "exam") {
@@ -669,15 +579,12 @@
     }
     return all.map(function (_, i) { return i; });
   }
-
-  /* ================= الأسئلة المقالية ================= */
   function isLatin(s) {
     var lat = (String(s).match(/[A-Za-z]/g) || []).length;
     var ara = (String(s).match(/[\u0600-\u06FF]/g) || []).length;
     return lat > ara;
   }
   function ltrCls(s) { return isLatin(s) ? " is-ltr" : ""; }
-
   function renderEssay(key) {
     var host = document.getElementById("essay-list");
     var blk = document.getElementById("essay-block");
@@ -698,15 +605,10 @@
         '<div class="essay-ans"><p class="essay-ans-head">الإجابة المتوقعة</p><ul>' + body + "</ul>" + own + "</div></details>";
     }).join("");
   }
-
-
-  /* ================= أسئلة لكل درس ================= */
   var LQ = { key: null, lesson: null, i: 0, picked: -1, right: 0, answered: 0 };
-
   function lqData(key) {
     return (C.lessonQuiz && C.lessonQuiz[key]) || null;
   }
-
   function renderLessonQuiz(key) {
     var chips = document.getElementById("lesson-quiz-chips");
     var box = document.getElementById("lesson-quiz-box");
@@ -720,12 +622,10 @@
       return;
     }
     if (LQ.key !== key) { LQ.key = key; LQ.lesson = null; LQ.i = 0; LQ.picked = -1; LQ.right = 0; LQ.answered = 0; }
-
     var lessons = subj ? subj.lessons : [];
     var avail = [];
     Object.keys(data).forEach(function (k) { if ((data[k] || []).length) avail.push(+k); });
     avail.sort(function (a, b) { return a - b; });
-
     chips.innerHTML = "";
     avail.forEach(function (li) {
       var b = document.createElement("button");
@@ -736,13 +636,11 @@
       b.textContent = "درس " + ar(li + 1) + " — " + (lessons[li] ? lessons[li].title : "");
       chips.appendChild(b);
     });
-
     if (LQ.lesson === null) {
       box.innerHTML = '<p class="lq-empty">فيه أسئلة لـ ' + ar(avail.length) + " درس في " + esc(subj.name) +
         ". اختار درس من فوق، والأسئلة بتاعته هتظهر هنا.</p>";
       return;
     }
-
     var qs = data[LQ.lesson] || [];
     if (!qs.length) { box.innerHTML = '<p class="lq-empty">مفيش أسئلة للدرس ده لحد دلوقتي.</p>'; return; }
     if (LQ.i >= qs.length) {
@@ -752,7 +650,6 @@
         '<div class="quiz-done-actions"><button type="button" class="btn" data-lq-restart="1">جرّب تاني</button></div></div>';
       return;
     }
-
     var q = qs[LQ.i];
     var h = "";
     h += '<div class="quiz-meta"><span>سؤال ' + ar(LQ.i + 1) + " من " + ar(qs.length) + "</span></div>";
@@ -773,7 +670,6 @@
     }
     box.innerHTML = h;
   }
-
   (function bindLessonQuiz() {
     var root = document.getElementById("lesson-quiz");
     if (!root) return;
@@ -794,7 +690,6 @@
         var oi = parseInt(opt.getAttribute("data-lq-opt"), 10);
         LQ.picked = oi; LQ.answered++;
         if (oi === q.a) LQ.right++;
-        /* نفس حساب صفحة الدرس: ٢ نقطة للصح، والغلط بيتسجل في «أخطائي» */
         if (window.MKAnswerResult) { try { window.MKAnswerResult(LQ.key, LQ.lesson, LQ.i, oi === q.a); } catch (e) {} }
         renderLessonQuiz(LQ.key);
         return;
@@ -802,7 +697,6 @@
       if (e.target.closest("[data-lq-next]")) { LQ.i++; LQ.picked = -1; renderLessonQuiz(LQ.key); return; }
     });
   })();
-
   function renderQuiz(key) {
     var keys = quizKeys();
     if (key && key !== Q.key) { Q.key = key; Q.mode = "all"; Q.i = 0; Q.roundCorrect = 0; Q.answered = false; }
@@ -817,7 +711,6 @@
       return;
     }
     renderLessonQuiz(Q.key);
-
     var tabs = document.getElementById("quiz-tabs");
     if (tabs) {
       tabs.innerHTML = "";
@@ -831,9 +724,7 @@
         tabs.appendChild(b);
       });
     }
-
     renderEssay(Q.key);
-
     var modes = document.getElementById("quiz-modes");
     var nWrong = plainWrongKeys(Q.key).length;
     if (modes) {
@@ -842,12 +733,9 @@
         seg("list", "أخطائي (" + ar(nWrong) + ")", Q.mode === "list") +
         seg("exam", "امتحان من أخطائي", Q.mode === "exam", nWrong === 0);
     }
-
     var box = document.getElementById("quiz-box");
     if (!box) return;
-
     if (Q.mode === "list") { renderMistakesList(box); return; }
-
     var idxs = currentList();
     if (!idxs.length) {
       box.innerHTML = Q.mode === "exam"
@@ -858,7 +746,6 @@
       renderHud();
       return;
     }
-
     if (Q.i >= idxs.length) {
       var pct = Math.round((Q.roundCorrect / idxs.length) * 100);
       var msg = pct === 100 ? "كلهم صح. جامد." :
@@ -874,12 +761,10 @@
       renderHud();
       return;
     }
-
     var qi = idxs[Q.i];
     var q = C.quiz[Q.key][qi];
     var key2 = Q.key + ":" + qi;
     var wasRight = !!S.correct[key2];
-
     var h = "";
     h += '<div class="quiz-meta"><span>سؤال ' + ar(Q.i + 1) + " من " + ar(idxs.length) +
       (Q.mode === "exam" ? " · من أخطائك" : "") + "</span>" +
@@ -896,12 +781,10 @@
     Q.answered = false;
     renderHud();
   }
-
   function seg(mode, label, on, disabled) {
     return '<button type="button" class="seg' + (on ? " is-on" : "") + '" data-quiz-mode="' + mode + '"' +
       (disabled ? " disabled" : "") + ">" + esc(label) + "</button>";
   }
-
   function renderMistakesList(box) {
     var keys = wrongKeys(Q.key);
     if (!keys.length && !lessonWrongKeys(Q.key).length) {
@@ -947,7 +830,6 @@
       '<button type="button" class="btn" data-quiz-mode="exam">امتحان من أخطائي (' + ar(keys.length) + ")</button></div>";
     box.innerHTML = h;
   }
-
   function answer(oi) {
     if (Q.answered) return;
     var idxs = currentList();
@@ -958,14 +840,12 @@
     var fb = document.getElementById("quiz-fb");
     var key = Q.key + ":" + qi;
     var right = oi === q.a;
-
     Q.answered = true;
     Array.prototype.forEach.call(box.querySelectorAll(".quiz-opt"), function (b, i) {
       b.disabled = true;
       if (i === q.a) b.classList.add("is-right");
       else if (i === oi) b.classList.add("is-wrong");
     });
-
     if (right) {
       Q.roundCorrect++;
       var fixed = !!S.wrong[key];
@@ -994,11 +874,7 @@
         seg("exam", "امتحان من أخطائي", Q.mode === "exam", n === 0);
     }
   }
-
-  /* ================= الدعوات ================= */
-
   var LIVE_ORIGIN = "https://sharafm381-bot.github.io/merakmeen-media/";
-
   function inviteLink() {
     var base;
     try {
@@ -1011,7 +887,6 @@
     if (!/^https?:\/\//i.test(base)) base = LIVE_ORIGIN;
     return base + "?ref=" + encodeURIComponent(S.code);
   }
-
   function renderInvite() {
     var codeEl = document.getElementById("inv-code");
     if (codeEl) codeEl.textContent = S.code;
@@ -1021,7 +896,6 @@
     setAll("#inv-max", ar(20));
     var bar = document.getElementById("inv-bar");
     if (bar) bar.style.width = Math.min(100, (S.invites / 20) * 100) + "%";
-
     var unlocks = document.getElementById("inv-unlocks");
     if (unlocks) {
       var rows = [
@@ -1038,7 +912,6 @@
       h += '<li class="inv-note">كل مرحلة (٣ و١٠ و٢٠ دعوة) بتدي ٢٥ نقطة — يعني ٧٥ نقطة لو وصلت ٢٠ دعوة.</li>';
       unlocks.innerHTML = h;
     }
-
     var fromRef = document.getElementById("inv-from");
     if (fromRef) {
       var ref = null;
@@ -1052,7 +925,6 @@
     }
     renderHud();
   }
-
   function addInvite() {
     if (S.invites >= 20) { toast("وصلت للحد الأقصى (٢٠ دعوة)"); return; }
     S.invites++;
@@ -1062,13 +934,9 @@
     if (milestone) addPoints(25, "مرحلة دعوات");
     else toast("اتسجلت دعوة (محلي) — " + ar(S.invites) + " من " + ar(20));
   }
-
-  /* ================= الأحداث ================= */
-
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-mat]");
     if (t) { renderMaterial(t.dataset.mat); return; }
-
     var d = e.target.closest("[data-done]");
     if (d) {
       var id = d.dataset.done;
@@ -1077,10 +945,8 @@
       renderMaterial();
       return;
     }
-
     var q = e.target.closest("[data-quiz]");
     if (q) { renderQuiz(q.dataset.quiz); return; }
-
     var m = e.target.closest("[data-quiz-mode]");
     if (m) {
       Q.mode = m.dataset.quizMode;
@@ -1088,15 +954,12 @@
       renderQuiz();
       return;
     }
-
     var opt = e.target.closest("[data-opt]");
     if (opt) { answer(+opt.dataset.opt); return; }
-
     if (e.target.closest("[data-quiz-next]") || e.target.closest("[data-quiz-skip]")) { Q.i++; renderQuiz(); return; }
     if (e.target.closest("[data-quiz-restart]")) {
       Q.i = 0; Q.roundCorrect = 0; Q.answered = false; renderQuiz(); return;
     }
-
     if (e.target.closest("#inv-copy")) {
       var inp = document.getElementById("inv-link");
       if (inp) {
@@ -1109,10 +972,8 @@
       }
       return;
     }
-
     if (e.target.closest("#inv-add")) { addInvite(); return; }
   });
-
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (!t || !t.getAttribute || !t.getAttribute("data-edit")) return;
@@ -1133,7 +994,6 @@
       if (taps >= 5) { taps = 0; toggleEdit(); }
     });
   })();
-
   document.addEventListener("mk:view", function (e) {
     var name = e.detail;
     Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
@@ -1151,8 +1011,6 @@
       });
     }
   });
-
-  /* ===== تلوين صفحة المادة كلها بلون المادة ===== */
   (function subjTint() {
     function apply() {
       var vm = document.getElementById("view-material");
@@ -1175,18 +1033,13 @@
     } catch (e) {}
     apply();
   })();
-
-  /* ================= تقدمي: لوحة الطالب + كارت للمشاركة ================= */
-
   var TKEY = "merakmeen-time", NKEY = "merakmeen-name";
-
   function pluralAr(n, one, two, few) {
     if (n === 1) return one;
     if (n === 2) return two;
     if (n >= 3 && n <= 10) return String(n) + " " + few;
     return String(n) + " " + one;
   }
-
   function loadTime() {
     try {
       var v = JSON.parse(localStorage.getItem(TKEY) || "null");
@@ -1203,8 +1056,6 @@
     TIME.days[k] = (TIME.days[k] || 0) + sec;
     saveTime();
   }
-
-  /* الوقت بيتحسب بس والصفحة مفتوحة وقدّام الطالب. مفيش أي إرسال ولا سيرفر. */
   (function timeTracker() {
     var last = Date.now();
     function tick() {
@@ -1218,7 +1069,6 @@
       else { last = Date.now(); }
     });
   })();
-
   function hm(sec) {
     var m = Math.round(sec / 60);
     if (m < 1) return "لسه مفيش وقت مسجّل";
@@ -1227,18 +1077,13 @@
     if (mm) out += (out ? " و" : "") + pluralAr(mm, "دقيقة", "دقيقتين", "دقائق");
     return out;
   }
-
   function getName() { try { return String(localStorage.getItem(NKEY) || "").trim(); } catch (e) { return ""; } }
-
-  /* إجمالي الدروس المنشورة فعلاً على الموقع (كل المواد) */
   function publishedTotal() {
     var all = SUBJECTS && SUBJECTS.length ? SUBJECTS : [];
     var n = 0;
     all.forEach(function (s) { n += (s.lessons || []).length; });
     return n;
   }
-
-  /* لما الطالب يغيّر مساره، الصفحات اللي بتعرض مواده تتحدّث على طول */
   document.addEventListener("mk:choice", function () {
     var v = document.body.dataset.view;
     try {
@@ -1247,9 +1092,7 @@
       else if (v === "quiz") { Q.key = null; renderQuiz(null); }
     } catch (e) {}
   });
-
   function progStats() {
-    /* مواد الطالب بس: الأساسية + تخصصه. لو لسه مختارش مسار، الأساسية لوحدها. */
     var subs = ownList().filter(function (s) { return !s.gapOnly; });
     var rows = subs.map(function (s) {
       var lessons = s.lessons || [], total = lessons.length, done = 0;
@@ -1258,14 +1101,11 @@
     });
     var tAll = 0, dAll = 0;
     rows.forEach(function (r) { tAll += r.total; dAll += r.done; });
-    /* الإجمالي = مجموع دروس مواد الطالب نفسها، عشان الأرقام متتناقضش مع الجدول اللي تحته */
     return { rows: rows, total: tAll, done: dAll, pct: tAll ? Math.round((dAll / tAll) * 100) : 0 };
   }
-
   function progTile(v, l) {
     return '<div class="prog-tile"><b>' + v + "</b><span>" + l + "</span></div>";
   }
-
   function roundRect(g, x, y, w, h, r) {
     r = Math.min(r, h / 2, Math.abs(w) / 2);
     g.beginPath();
@@ -1276,7 +1116,6 @@
     g.arcTo(x, y, x + w, y, r);
     g.closePath();
   }
-
   function drawCard() {
     var cv = document.getElementById("prog-card-canvas");
     if (!cv || !cv.getContext) return;
@@ -1284,35 +1123,29 @@
     var W = cv.width, H = cv.height, X = W - 84;
     var st = progStats();
     var name = getName() || "طالب بكالوريا";
-
     g.clearRect(0, 0, W, H);
     var grd = g.createLinearGradient(0, 0, W, H);
     grd.addColorStop(0, "#081114");
     grd.addColorStop(1, "#102a2b");
     g.fillStyle = grd;
     g.fillRect(0, 0, W, H);
-
     var rg = g.createRadialGradient(W * 0.85, 90, 10, W * 0.85, 90, 700);
     rg.addColorStop(0, "rgba(46,230,182,.34)");
     rg.addColorStop(1, "rgba(46,230,182,0)");
     g.fillStyle = rg;
     g.fillRect(0, 0, W, H);
-
     g.textAlign = "right";
     g.textBaseline = "alphabetic";
     try { g.direction = "rtl"; } catch (e) {}
-
     g.fillStyle = "#2ee6b6";
     g.font = "700 52px Cairo, system-ui, sans-serif";
     g.fillText("مراكمين بكالوريا", X, 142);
     g.fillStyle = "rgba(233,246,244,.66)";
     g.font = "600 30px Cairo, system-ui, sans-serif";
     g.fillText("كارت تقدم الطالب — تانية بكالوريا", X, 198);
-
     g.fillStyle = "#f2fbf9";
     g.font = "700 66px Cairo, system-ui, sans-serif";
     g.fillText(name, X, 318);
-
     g.fillStyle = "#2ee6b6";
     g.font = "700 190px Cairo, system-ui, sans-serif";
     g.fillText(String(st.pct) + "٪", X, 528);
@@ -1322,7 +1155,6 @@
     g.fillStyle = "rgba(233,246,244,.55)";
     g.font = "600 30px Cairo, system-ui, sans-serif";
     g.fillText(st.done + " من " + st.total + " درس", X, 634);
-
     var barY = 676, barH = 26, barL = 240, barR = X - 240;
     var barW = barR - barL;
     g.fillStyle = "rgba(255,255,255,.12)";
@@ -1337,7 +1169,6 @@
       roundRect(g, barR - fw, barY, fw, barH, 13);
       g.fill();
     }
-
     var y = 782, step = st.rows.length ? Math.min(92, Math.floor((H - 330 - y) / st.rows.length)) : 92;
     st.rows.forEach(function (r) {
       g.textAlign = "right";
@@ -1359,7 +1190,6 @@
       }
       y += step;
     });
-
     g.textAlign = "right";
     g.fillStyle = "rgba(233,246,244,.74)";
     g.font = "600 34px Cairo, system-ui, sans-serif";
@@ -1377,7 +1207,6 @@
     g.font = "600 22px Cairo, system-ui, sans-serif";
     g.fillText("merakmeen-baccalaureate-k7m2.deed.page", 84, H - 78);
   }
-
   var progTimer = null;
   function renderProgress() {
     var box = document.getElementById("prog-body");
@@ -1426,7 +1255,6 @@
     h += '<span class="prog-hint2">أو اعمل سكرين شوت للكارت زي ما هو.</span></div>';
     h += '<p class="prog-note">كل الأرقام دي متسجلة في متصفحك انت بس على الجهاز ده (localStorage). مفيش سيرفر ومفيش حساب، ومحدش بيشوف تقدمك غيرك — ولا المعلم، إلا لو انت بعتّله الكارت بنفسك.</p>';
     box.innerHTML = h;
-
     var inp = document.getElementById("prog-name");
     var saveBtn = document.getElementById("prog-name-save");
     if (saveBtn) saveBtn.onclick = function () {
@@ -1463,16 +1291,11 @@
       try { document.fonts.load("700 66px Cairo").then(function () { drawCard(); })["catch"](function () {}); } catch (e) {}
     }
   }
-
   document.addEventListener("mk:view", function (e) {
     if (e.detail === "progress") setTimeout(renderProgress, 10);
   });
-
-  /* ================= إملاء كلمات الإنجليزي: نطق + كتابة + كشف ================= */
-
   var DKKEY = "merakmeen-dict";
   var DST = { unit: 0, i: 0 };
-
   function dictUnits() {
     var M = window.MK_DICT;
     return (M && M.en && M.en.units) ? M.en.units : [];
@@ -1546,7 +1369,6 @@
     if (DST.unit >= us.length) DST.unit = 0;
     return us[DST.unit];
   }
-
   function renderDict() {
     var host = document.getElementById("dict-host");
     if (!host) return;
@@ -1582,7 +1404,6 @@
     }
     wireDict(w);
   }
-
   function wireDict(w) {
     var spk = document.getElementById("dict-spk");
     if (spk) spk.onclick = function () { speakWord(w.en); };
@@ -1611,7 +1432,6 @@
     var pv = document.getElementById("dict-prev");
     if (pv) pv.onclick = function () { var u = dictCurrentUnit(); DST.i = (DST.i - 1 + u.words.length) % u.words.length; renderDict(); };
   }
-
   document.addEventListener("click", function (e) {
     var c = e.target && e.target.closest ? e.target.closest("[data-dunit]") : null;
     if (c) { DST.unit = +c.getAttribute("data-dunit"); DST.i = 0; renderDict(); return; }
@@ -1630,15 +1450,12 @@
       t = setTimeout(renderDict, 60);
     }).observe(tabs, { childList: true });
   })();
-
   function boot() {
     var firstVisitToday = touchStreak();
     renderHud();
     renderInvite();
-    /* مفيش تحميل للمحتوى هنا: بيتحمّل أول ما الطالب يفتح الملخصات أو الأسئلة */
     if (firstVisitToday) setTimeout(function () { toast("زيارة النهاردة اتسجلت — " + ar(S.streak.count) + " يوم ورا بعض"); }, 700);
   }
-
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

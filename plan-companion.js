@@ -1,5 +1,3 @@
-/* plan-widget.js — رفيق المهام: بيقرا جدول الطالب من localStorage، وبيوريه مهام النهاردة
-   بأسماء الدروس، ويعلّم اللي خلص، ويسأله كل شوية فاضل قد إيه. كل حاجة على جهازه. */
 (function () {
   var KS = "merakmeen-plan-sched", KD = "merakmeen-plan-done", KN = "merakmeen-plan-nudge";
   function iso(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -8,7 +6,6 @@
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-
   function today() {
     var s = read(KS);
     if (!s || !s.days) return null;
@@ -19,15 +16,12 @@
   function doneMap() { return read(KD) || {}; }
   function doneList() { var m = doneMap(); return m[iso()] || []; }
   function setDone(arr) { var m = doneMap(); m[iso()] = arr; write(KD, m); }
-
   var root, pill, panel, body, head;
-
   function counts(day) {
     var items = (day && day.items) || [], d = doneList();
     var n = items.filter(function (_, i) { return d.indexOf(i) >= 0; }).length;
     return { total: items.length, done: n };
   }
-
   function paint() {
     var day = today();
     if (!day || !(day.items || []).length) { if (root) root.hidden = true; return; }
@@ -44,7 +38,6 @@
     html += '<p class="pw-sum">' + (c.done ? "خلصت " + pwNum(c.done) + " من " + pwNum(c.total) + " النهاردة" : "لسه ما بدأتش — فاضل " + pwNum(c.total) + " النهاردة") + '</p>';
     body.innerHTML = html;
   }
-
   function build() {
     if (document.getElementById("pw-root")) return;
     root = document.createElement("div");
@@ -57,7 +50,6 @@
     pill = document.getElementById("pw-pill");
     panel = document.getElementById("pw-panel");
     body = document.getElementById("pw-body");
-
     pill.addEventListener("click", function () {
       panel.hidden = !panel.hidden;
       if (!panel.hidden) {
@@ -74,7 +66,6 @@
       setDone(d); paint();
     });
   }
-
   function nudge() {
     var day = today(); if (!day) return;
     var c = counts(day); if (!c.total) return;
@@ -89,7 +80,6 @@
     setTimeout(function () { t.classList.add("is-out"); }, 6000);
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 7000);
   }
-
   function start() {
     document.addEventListener("mk:plan-made", function () {
       if (!root) build();

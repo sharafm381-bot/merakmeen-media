@@ -1,10 +1,5 @@
-/* مراكمين بكالوريا — شاشات الموقع + البحث الداخلي (كله من غير سيرفر) */
-
 (function () {
   "use strict";
-
-  /* ---------------- بيانات المسارات ---------------- */
-
   var TRACKS = {
     med: {
       name: "مسار طب وعلوم حياة",
@@ -27,7 +22,6 @@
       electives: ["acc", "mgmt"]
     }
   };
-
   var ELECTIVES = {
     physics: {
       name: "فيزياء",
@@ -129,16 +123,12 @@
         "الفرنساوي فيه قاموس كلمات في آخر الكتاب، استخدمه في المراجعة بدل ما تجمع كلمات متفرقة."
       ]
     }};
-
   var CORE = ["اللغة العربية", "اللغة الأجنبية الأولى", "التاريخ", "الثقافة المالية"];
   var CORE_SUBJ = ["ar", "en", "hist", "fin"];
   var ELECTIVE_SUBJ = { physics: "phy", math: "math", chem: "chem", prog: "prog",
                         psych: "psych", acc: "acc", lang2: null, mgmt: "mgmt" };
-
   var state = { track: null, elective: null };
-
   var STORE_KEY = "merakmeen-choice";
-
   function cookieRaw(k) {
     try {
       var m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)"));
@@ -159,7 +149,6 @@
     } catch (e) {}
     return {};
   }
-
   function saveChoice() {
     var raw = JSON.stringify({ track: state.track, elective: state.elective });
     try { localStorage.setItem(STORE_KEY, raw); } catch (e) {}
@@ -167,14 +156,9 @@
       var d = new Date(); d.setTime(d.getTime() + 365 * 864e5);
       document.cookie = STORE_KEY + "=" + encodeURIComponent(raw) + "; expires=" + d.toUTCString() + "; path=/; SameSite=Lax";
     } catch (e) {}
-    /* أي صفحة بتعرض مواد الطالب تسمع النداء ده وتحدّث نفسها فورًا */
     try { document.dispatchEvent(new CustomEvent("mk:choice")); } catch (e) {}
   }
-
   var SAVED = loadSaved();
-
-  /* ---------------- التنقل بين الشاشات ---------------- */
-
   var views = {
     welcome: document.getElementById("view-welcome"),
     track: document.getElementById("view-track"),
@@ -190,7 +174,6 @@
     lesson: document.getElementById("view-lesson")
   };
   try { window.MKshow = show; } catch (e) {}
-
   var VIEW_META = {
     assess: ["التقييمات الأسبوعية من الوزارة — مراكمين بكالوريا",
       "التقييمات الأسبوعية الرسمية للصف الثاني بكالوريا، مادة مادة وأسبوع أسبوع، من كتاب الأداءات والتقييمات اللي بتنزله وزارة التربية والتعليم."],
@@ -217,7 +200,6 @@
     contact: ["اتصل بنا — مراكمين بكالوريا",
       "صفحة تواصل: اكتب اسمك والدرس والمشكلة، والرسالة بتوصل على إيميل المسؤول."],
   };
-
   function setMeta(name) {
     var m = VIEW_META[name];
     if (!m) return;
@@ -241,7 +223,6 @@
     var td = document.querySelector('meta[name="twitter:description"]');
     if (td) td.setAttribute("content", m[1]);
   }
-
   function show(name, opts) {
     Object.keys(views).forEach(function (k) {
       if (views[k]) views[k].hidden = k !== name;
@@ -266,19 +247,14 @@
     document.dispatchEvent(new CustomEvent("mk:view", { detail: name }));
     if (!opts || opts.scroll !== false) window.scrollTo(0, 0);
   }
-
-  /* ---------------- شاشة المسار ---------------- */
-
   function renderTrack(key) {
     var t = TRACKS[key];
     if (!t) return;
     state.track = key;
     if (SAVED.track !== key) { SAVED.track = key; saveChoice(); }
     state.elective = (SAVED.track === key && t.electives.indexOf(SAVED.elective) !== -1) ? SAVED.elective : null;
-
     document.getElementById("tv-name").textContent = t.name;
     document.getElementById("tv-lede").textContent = t.lede;
-
     var core = document.getElementById("tv-core");
     core.innerHTML = "";
     CORE.forEach(function (c, ci) {
@@ -287,7 +263,6 @@
       if (CORE_SUBJ[ci]) li.setAttribute("data-subj", CORE_SUBJ[ci]);
       core.appendChild(li);
     });
-
     var box = document.getElementById("tv-electives");
     box.innerHTML = "";
     t.electives.forEach(function (id) {
@@ -301,14 +276,12 @@
                     '<span class="elective-hint">' + ELECTIVES[id].title + "</span>";
       box.appendChild(b);
     });
-
     document.getElementById("tv-choice").textContent = "لسه مختارتش.";
     if (state.elective) selectElective(state.elective);
     saveChoice();
     renderStatus();
     show("track");
   }
-
   function selectElective(id) {
     if (!ELECTIVES[id]) return;
     state.elective = id;
@@ -322,18 +295,13 @@
     renderElectiveCard();
     renderStatus();
   }
-
-  /* سطر حالة صريح: أنهي مواد التخصص فيها ملخصات جاهزة وأنهي لسه */
   var SUBJ_OF_ELECTIVE = { physics: "phy", math: "math", prog: "prog", psych: "psych", acc: "acc", mgmt: "mgmt", it2: "it2", de2: "de2", fr2: "fr2" };
   var AR_D = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return AR_D[+d]; }); }
-
   document.addEventListener("mk:content", function () { try { renderStatus(); } catch (e) {} });
-
   function renderStatus() {
     var el = document.getElementById("tv-status");
     if (!el) return;
-    /* المحتوى بيتحمّل عند الطلب، فسطر الحالة مينفعش يحكم قبل ما يوصل */
     if (!window.MK_CONTENT) {
       el.hidden = true;
       if (window.MKNeedContent) window.MKNeedContent(function () { renderStatus(); });
@@ -367,17 +335,12 @@
     el.textContent = out;
     el.hidden = false;
   }
-
-  /* ---------------- كارت المادة التخصصية جوه صفحة النصايح ---------------- */
-
   function renderElectiveCard() {
     var tag = document.getElementById("elective-tag");
     var title = document.getElementById("elective-title");
     var list = document.getElementById("elective-list");
     if (!tag || !title || !list) return;
-
     list.innerHTML = "";
-
     if (!state.elective) {
       tag.textContent = "المادة التخصصية";
       title.textContent = "اختار مادتك التخصصية";
@@ -394,11 +357,9 @@
         list.appendChild(li);
       });
     }
-
     updateGuideHeader();
     if (window.MerakmeSearch) window.MerakmeSearch.rebuild();
   }
-
   function updateGuideHeader() {
     var el = document.getElementById("guide-eyebrow");
     if (!el) return;
@@ -410,16 +371,12 @@
     }
     el.textContent = bits.join(" · ");
   }
-
-  /* ---------------- الأحداث ---------------- */
-
   document.addEventListener("click", function (e) {
     var go = e.target.closest("[data-go]");
     if (go) {
       e.preventDefault();
       var dest = go.dataset.go;
       show(dest);
-      /* لمسة/كليك حقيقي: نشيل التركيز عشان حالة الـfocus ما تعلقش على التاب */
       if (e.detail > 0) { try { go.blur(); } catch (errBlur) {} }
       if (dest === "welcome") {
         var wgrid = document.getElementById("welcome-rest");
@@ -427,34 +384,27 @@
       }
       return;
     }
-
     var tr = e.target.closest("[data-track]");
     if (tr) {
       renderTrack(tr.dataset.track);
       return;
     }
-
     var el = e.target.closest("[data-elective]");
     if (el) {
       selectElective(el.dataset.elective);
       return;
     }
-
     if (e.target.closest("#tv-start")) {
       updateGuideHeader();
       show("guide");
       return;
     }
   });
-
-  /* ---------------- البحث ---------------- */
-
   function initSearch() {
     var input = document.getElementById("q");
     var clearBtn = document.getElementById("q-clear");
     var status = document.getElementById("q-status");
     if (!input || !status) return null;
-
     var ITEM_SELECTOR = [
       ".truth",
       ".step",
@@ -464,10 +414,8 @@
       ".keep-card",
       ".week-table tbody tr"
     ].join(", ");
-
     var items = [];
     var sections = Array.prototype.slice.call(document.querySelectorAll("#view-guide .section"));
-
     function norm(str) {
       return str
         .toLowerCase()
@@ -476,11 +424,9 @@
         .replace(/\u0629/g, "\u0647")
         .replace(/[\u064B-\u0652\u0670\u0640]/g, "\u0020");
     }
-
     function words(q) {
       return norm(q).split(/\s+/).filter(function (w) { return w.length > 0; });
     }
-
     function collect() {
       items = Array.prototype.slice.call(document.querySelectorAll(ITEM_SELECTOR));
       items.forEach(function (el) {
@@ -489,7 +435,6 @@
         el.dataset.text = norm(el.textContent);
       });
     }
-
     function clearMarks(root) {
       var marks = root.querySelectorAll("mark.hl");
       if (!marks.length) return;
@@ -498,7 +443,6 @@
       });
       root.normalize();
     }
-
     function highlight(root, list) {
       var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode: function (n) {
@@ -506,15 +450,12 @@
           return NodeFilter.FILTER_ACCEPT;
         }
       });
-
       var nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
-
       nodes.forEach(function (node) {
         var text = node.nodeValue;
         var hay = norm(text);
         var ranges = [];
-
         list.forEach(function (w) {
           var i = 0;
           while ((i = hay.indexOf(w, i)) !== -1) {
@@ -522,9 +463,7 @@
             i += w.length;
           }
         });
-
         if (!ranges.length) return;
-
         ranges.sort(function (a, b) { return a[0] - b[0]; });
         var merged = [];
         ranges.forEach(function (r) {
@@ -532,7 +471,6 @@
           if (last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
           else merged.push([r[0], r[1]]);
         });
-
         var frag = document.createDocumentFragment();
         var pos = 0;
         merged.forEach(function (r) {
@@ -547,12 +485,10 @@
         node.replaceWith(frag);
       });
     }
-
     var AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
     function ar(n) {
       return String(n).replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
     }
-
     function countLabel(n, q) {
       if (n === 0) return "مفيش نصيحة فيها «" + q + "». جرّب كلمة تانية زي: فيزيا، نوم، امتحانات.";
       if (n === 1) return "نتيجة واحدة لـ «" + q + "»";
@@ -560,7 +496,6 @@
       if (n <= 10) return ar(n) + " نتائج لـ «" + q + "»";
       return ar(n) + " نتيجة لـ «" + q + "»";
     }
-
     function reset() {
       items.forEach(function (el) {
         el.classList.remove("is-hidden");
@@ -573,19 +508,15 @@
       status.classList.remove("is-empty");
       clearBtn.hidden = true;
     }
-
     function run() {
       var q = input.value.trim();
       if (!q) { reset(); return; }
-
       var list = words(q);
       if (!list.length) { reset(); return; }
-
       var total = 0;
       var strict = items.some(function (el) {
         return list.every(function (w) { return el.dataset.text.indexOf(w) !== -1; });
       });
-
       items.forEach(function (el) {
         var hay = el.dataset.text;
         var hit = strict
@@ -600,7 +531,6 @@
           el.classList.add("is-hidden");
         }
       });
-
       sections.forEach(function (s) {
         var own = s.querySelectorAll(ITEM_SELECTOR);
         if (!own.length) return;
@@ -610,20 +540,17 @@
         });
         s.classList.toggle("is-filtered-out", visible === 0);
       });
-
       document.body.classList.add("is-searching");
       status.textContent = countLabel(total, q);
       status.classList.toggle("is-empty", total === 0);
       status.hidden = false;
       clearBtn.hidden = false;
     }
-
     var t;
     input.addEventListener("input", function () {
       clearTimeout(t);
       t = setTimeout(run, 120);
     });
-
     input.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         input.value = "";
@@ -631,13 +558,11 @@
         input.blur();
       }
     });
-
     clearBtn.addEventListener("click", function () {
       input.value = "";
       run();
       input.focus();
     });
-
     Array.prototype.forEach.call(document.querySelectorAll("[data-q]"), function (chip) {
       chip.addEventListener("click", function () {
         input.value = chip.getAttribute("data-q");
@@ -645,9 +570,7 @@
         document.getElementById("search").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-
     collect();
-
     return {
       rebuild: function () {
         var q = input.value.trim();
@@ -656,19 +579,13 @@
       }
     };
   }
-
-  /* ---------------- التشغيل ---------------- */
-
   window.MerakmeSearch = initSearch();
-
   if (SAVED.track) {
     state.track = SAVED.track;
     state.elective = SAVED.elective || null;
   }
   renderElectiveCard();
   updateGuideHeader();
-
-  /* زائر راجع: عنده اسم محفوظ ومسار محفوظ — بيدخل على مساره على طول */
   function hasSavedName() {
     var n = "";
     try { n = localStorage.getItem("merakmeen-name") || ""; } catch (e) { n = ""; }
@@ -685,12 +602,6 @@
     if (SAVED.track && TRACKS[SAVED.track]) renderTrack(SAVED.track);
   });
 })();
-
-/* ================= عدّاد أول زيارة =================
-   خدمة عدّاد مجانية (abacus) من غير حساب. الرقم معناه: عدد المتصفحات اللي فتحت
-   الموقع لأول مرة. أول زيارة من أي متصفح بتتعد مرة واحدة، وأي فتح تاني من نفس
-   المتصفح بيقرأ الرقم بس من غير ما يزوّده. مش عدد طلاب، ومش بيميّز طالب من روبوت،
-   ومفيش أي بيانات عن الزائر بتتبعت — الرقم بس هو اللي بيرجع. */
 (function () {
   var el = document.getElementById("visit-count");
   if (!el) return;

@@ -1,36 +1,28 @@
-/* daily-log.js — «خلصت إيه النهارده» + كارت «قياس المستوى»
-   بيتحمّل بس لما يفتح «جدولي». كل الحساب على جهاز الزائر (localStorage)، مفيش أي طلب شبكة.
-   النقط بتتحسب من السجل نفسه كل مرة (مش بتتزود تراكمي) — التعديل أو المسح بيظبط الرقم لوحده. */
 (function () {
   "use strict";
-  var LOG = "merakmeen-log";          /* { "2026-12-17": { ar: "…", phy: "…" }, … } */
-  var PER_SUBJ = 5;                   /* نقط لكل مادة اتكتب فيها حاجة */
-  var MAX_SUBJ = 6;                   /* أقصى عدد مواد بيتحسب في اليوم */
-  var SAME_DAY = 15;                  /* تسجيل نفس اليوم */
-  var STREAK = 5;                     /* كل يوم متصل */
-  var STREAK_CAP = 25;                /* أقصى بونص سلسلة */
+  var LOG = "merakmeen-log";
+  var PER_SUBJ = 5;
+  var MAX_SUBJ = 6;
+  var SAME_DAY = 15;
+  var STREAK = 5;
+  var STREAK_CAP = 25;
   var LV = [0, 250, 600, 1100, 1800, 2700];
   var LV_NAME = ["بداية", "منتظم", "ملتزم", "مركّز", "جاهز", "أسطورة"];
-
   function read() {
     try { var o = JSON.parse(localStorage.getItem(LOG) || "{}"); return (o && typeof o === "object") ? o : {}; }
     catch (e) { return {}; }
   }
   function write(o) { try { localStorage.setItem(LOG, JSON.stringify(o)); } catch (e) {} }
-
   function iso(d) {
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
   function dayDiff(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
-
   function filled(entry) {
     var n = 0;
     if (!entry) return 0;
     for (var k in entry) if (entry.hasOwnProperty(k) && k.charAt(0) !== "_" && String(entry[k] || "").trim()) n++;
     return n;
   }
-
-  /* النقط: لكل يوم + بونص السلسلة، من غير أي تخزين للنقط نفسها */
   function compute() {
     var log = read(), days = Object.keys(log).sort(), total = 0, streak = 0, best = 0, prev = null, today = iso(new Date()), todayPts = 0;
     days.forEach(function (d) {
@@ -45,7 +37,6 @@
       if (d === today) todayPts = pts;
       prev = d;
     });
-    /* السلسلة الحالية: لازم تكون آخر يوم مسجّل هو النهارده أو إمبارح */
     var cur = 0;
     if (prev) {
       var gap = dayDiff(prev, today);
@@ -60,13 +51,9 @@
       streak: cur, best: best, todayPts: todayPts, todayCount: filled(log[today])
     };
   }
-
-  /* الموقع كله بيحوّل الأرقام العربية لصيغة 0 1 2 3 (سكربت WESTERN DIGITS)،
-     فبنكتبها لاتيني من الأول عشان مفيش وميض ولا شكلين لنفس الرقم. */
   function ar(n) { return String(n); }
   function dayWord(n) { return n === 1 ? "يوم واحد" : (n === 2 ? "يومين" : ar(n) + " أيام"); }
   function subjWord(n) { return n === 1 ? "مادة واحدة" : (n === 2 ? "مادتين" : ar(n) + " مواد"); }
-
   function motivation(s) {
     if (!s.todayCount) {
       if (s.streak >= 2) return "سلسلة " + ar(s.streak) + " أيام لسه مكسورة. سطر واحد النهارده يرجّعها.";
@@ -77,8 +64,6 @@
     if (s.todayCount === 2) return "مادتين النهارده أحسن من ولا حاجة. زوّد واحدة لو لسه فيك حيل.";
     return "بداية كويسة. مادة واحدة النهارده، وبكرة مادتين.";
   }
-
-  /* ---------- كارت قياس المستوى (مكوّن مستقل: ينفع يتحط في جدولي أو تقدمي) ---------- */
   function cardHTML(s) {
     var name = LV_NAME[s.level] || LV_NAME[0];
     var nextName = LV_NAME[s.level + 1] || "";
@@ -98,17 +83,13 @@
       '<p class="lvl-mot">' + motivation(s) + '</p>';
     return h;
   }
-
   function mountCard(el) {
     if (!el) return;
     el.className = "lvl";
     el.setAttribute("aria-label", "قياس المستوى");
     el.innerHTML = cardHTML(compute());
   }
-
-  /* ---------- خانات اليوم ---------- */
   var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-  /* مفتاح اليوم من نص الهيدر: «١٧ ديسمبر» → 2026-12-17 (بنختار السنة الأقرب لليوم الحالي) */
   function dayKeyOf(dayEl) {
     var head = dayEl.querySelector(".dp-head");
     if (!head) return null;
@@ -133,7 +114,6 @@
     var dt = new Date(best);
     return dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2);
   }
-
   function subjectsOf(dayEl) {
     var out = [], seen = {};
     Array.prototype.forEach.call(dayEl.querySelectorAll(".dp-row"), function (r) {
@@ -147,8 +127,6 @@
     if (!out.length) out = pickedSubjects();
     return out;
   }
-
-  /* مواد الطالب اللي علّم عليها في «اختار الدروس» — عشان يوم المراجعة بس يبقى فيه خانة برضه */
   function pickedSubjects() {
     var out = [], seen = {};
     Array.prototype.forEach.call(document.querySelectorAll("#plan-lessons .pl-group"), function (g) {
@@ -162,7 +140,6 @@
     });
     return out;
   }
-
   function enhance(dayEl) {
     if (!dayEl || dayEl.getAttribute("data-mklog")) return;
     var key = dayKeyOf(dayEl), subs = subjectsOf(dayEl);
@@ -175,7 +152,6 @@
     renderDay(box, key, subs, e);
     dayEl.appendChild(box);
   }
-
   function renderDay(box, key, subs, e) {
     var saved = !!(e && e.__saved);
     var h = '<p class="log-h">خلصت إيه النهارده؟</p>';
@@ -203,7 +179,6 @@
     }
     box.innerHTML = h;
   }
-
   function streakBonus(key) {
     var s = compute(), log = s.log, days = Object.keys(log).sort(), run = 0, prev = null;
     for (var i = 0; i < days.length; i++) {
@@ -215,7 +190,6 @@
     }
     return 0;
   }
-
   function saveDay(box, key, editing) {
     var log = read(), e = log[key] || {}, any = false;
     Array.prototype.forEach.call(box.querySelectorAll("input[data-s]"), function (inp) {
@@ -230,17 +204,13 @@
     renderDay(box, key, subjectsOf(box.parentNode), e);
     refresh();
   }
-
   function refresh() {
     var el = document.getElementById("mk-level");
     if (el) mountCard(el);
   }
-
   function enhanceAll() {
     Array.prototype.forEach.call(document.querySelectorAll("#plan-days .dp-day:not(.dp-rest)"), enhance);
   }
-
-  /* أحداث مفوّضة على الحاوية */
   document.addEventListener("click", function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
@@ -260,8 +230,6 @@
       refresh();
     }
   });
-
-  /* أول ما فيو الجدول يرسم، نضيف الخانات */
   function boot() {
     var days = document.getElementById("plan-days");
     if (days && !days.getAttribute("data-mkob")) {
@@ -271,7 +239,6 @@
     }
     refresh();
   }
-
   window.MKLevel = { mount: mountCard, refresh: refresh, compute: compute, boot: boot };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

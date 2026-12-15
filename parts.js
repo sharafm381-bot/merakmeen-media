@@ -1,5 +1,3 @@
-/* بنود الدروس + مشغل الفيديو داخل الصفحة
-   الفيديوهات بتتضاف واحدة واحدة: كل مفتاح هنا معناه "المادة:رقم الدرس:رقم البند" */
 window.MKParts = (function () {
   var VIDEOS = {
     "fin:0:0": "https://github.com/sharafm381-bot/merakmeen-media/releases/download/media/fin-01-02.mp4?v=20261214e",
@@ -237,21 +235,17 @@ window.MKParts = (function () {
     "psych:10:0": "https://github.com/sharafm381-bot/merakmeen-media/releases/download/media/psych-11-02.mp4?v=20261214e",
     "psych:11:0": "https://github.com/sharafm381-bot/merakmeen-media/releases/download/media/psych-12-02.mp4?v=20261214e",
   };
-
   function esc(t) {
     return String(t).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
-
   function short(t) {
     var s = String(t).replace(/\s+/g, " ").replace(/[.،:؛]+$/, "");
     var w = s.split(" ");
     if (w.length > 7) s = w.slice(0, 7).join(" ") + "…";
     return s;
   }
-
-  /* بنود الدرس بتتاخد من نقاط الملخص نفسها (مش من تأليفنا) */
   function partsFor(L, lessonId, skey) {
     var pts = (L.points || []).filter(function (p) {
       return !/^سؤال الدرس/.test(String(p));
@@ -264,7 +258,6 @@ window.MKParts = (function () {
     if (!out.length) out.push({ t: "فكرة الدرس", from: 0 });
     return out;
   }
-
   function html(s, L, lessonId) {
     var parts = partsFor(L, lessonId, s.key);
     var h = '<div class="mat-parts"><h4 class="parts-h">بنود الدرس</h4><ul class="parts-list">';
@@ -284,7 +277,6 @@ window.MKParts = (function () {
     h += "</ul></div>";
     return h;
   }
-
   document.addEventListener("click", function (e) {
     var btn = e.target.closest ? e.target.closest("[data-play]") : null;
     if (!btn) return;
@@ -321,6 +313,5 @@ window.MKParts = (function () {
     box.appendChild(cap);
     v.play().catch(function () {});
   });
-
   return { html: html, partsFor: partsFor, videos: VIDEOS };
 })();

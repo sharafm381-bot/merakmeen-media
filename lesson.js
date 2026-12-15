@@ -1,5 +1,3 @@
-/* مراكمين بكالوريا — صفحة الدرس الواحدة
-   بتعرض شرح الدرس والفيديو وأسئلته وإملاء وحدته وسطر المصدر في سكرول واحد. */
 (function () {
   var LD = { key: null, i: 0, unit: -1, w: 0 };
   function C() { return window.MK_CONTENT || { subjects: [] }; }
@@ -37,7 +35,6 @@
     } catch (e) {}
   }
   function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z' ]+/g, "").replace(/\s+/g, " ").trim(); }
-
   function probsHtml(pr) {
     var h = '<div class="mat-probs">';
     h += '<p class="mat-probs-head">مسألة محلولة على نمط الامتحان</p>';
@@ -152,7 +149,6 @@
     window.__mkSubj = s;
     try { document.body.setAttribute('data-screen-subj', key); } catch (e) {}
   }
-
   function open(key, i) {
     function go() { render(key, i); if (window.MKshow) window.MKshow('lesson'); window.scrollTo(0, 0); }
     if (window.MKNeedSubject) { window.MKNeedSubject(key, go); return; }
@@ -232,7 +228,6 @@
   document.addEventListener('error', function (e) {
     var t = e.target;
     if (!t || t.tagName !== 'VIDEO') return;
-    /* لو media-fallback.js موجود، هو اللي بيتعامل مع فشل الفيديو (بيجرّب raw.githubusercontent قبل ما يستسلم) */
     if (window.MKM) return;
     var fig = t.closest ? t.closest('.ld-video') : null;
     if (fig) fig.innerHTML = '<p class="ld-soon">الفيديو قيد الإعداد — الدرس ده هينزل بفيديو بيشرحه، ولسه مش جاهز. الشرح المكتوب فوق كامل وتقدر تذاكر منه.</p>';

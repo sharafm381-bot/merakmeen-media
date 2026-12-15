@@ -1,9 +1,7 @@
-/* touchline.js — خط برتقالي رفيع بيتزحف تحت أي كلمة تلمسها. */
 (function () {
   if (window.__mkTL) return; window.__mkTL = 1;
   var line = null, hideT = 0, lastKey = '';
   var W = /[\p{L}\p{N}\u0600-\u06FF\u0750-\u077F]/u;
-
   function el() {
     if (line) return line;
     line = document.createElement('div');
@@ -15,7 +13,6 @@
     document.body.appendChild(line);
     return line;
   }
-
   function rangeAt(x, y) {
     var r = null;
     if (document.caretRangeFromPoint) r = document.caretRangeFromPoint(x, y);
@@ -40,7 +37,6 @@
     rr.setStart(n, s); rr.setEnd(n, e);
     return rr;
   }
-
   function show(x, y) {
     var rg;
     try { rg = rangeAt(x, y); } catch (err) { return; }
@@ -64,21 +60,18 @@
     L.style.transform = 'scaleX(1)';
     hideT = setTimeout(hide, 1800);
   }
-
   function hide() {
     if (!line) return;
     line.style.opacity = '0';
     line.style.transform = 'scaleX(0)';
     lastKey = '';
   }
-
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse') return;
     var t = e.target;
     if (!t || /^(INPUT|TEXTAREA|SELECT|OPTION)$/.test(t.tagName)) return;
     show(e.clientX, e.clientY);
   }, { passive: true, capture: true });
-
   document.addEventListener('pointerup', function (e) {
     if (e.pointerType !== 'mouse') return;
     var s = window.getSelection();
@@ -87,7 +80,6 @@
     if (!t || /^(INPUT|TEXTAREA|SELECT|OPTION)$/.test(t.tagName)) return;
     show(e.clientX, e.clientY);
   }, { passive: true, capture: true });
-
   window.addEventListener('scroll', hide, { passive: true });
   window.addEventListener('resize', hide, { passive: true });
 })();
