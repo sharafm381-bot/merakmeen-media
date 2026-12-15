@@ -421,7 +421,7 @@
 
   /* ================= وضع التعديل (لصاحب الموقع بس) =================
      التعديل هنا محلي على متصفحه، ومش بينشر حاجة. بيطلع ملف نصي صغير
-     بيتبعت لـ Instinct، وهي اللي بتنشره بالتوكن اللي في مساحة العمل.
+     بيتحفظ في مساحة العمل، وتقدر تبعته لمشرف المادة.
      مفيش أي سر جوه الصفحة، فأي حد يفتح وضع التعديل مش بيقدر يغيّر الموقع. */
   var EKEY = "merakmeen-edits";
   function edits() { try { return JSON.parse(localStorage.getItem(EKEY) || "{}"); } catch (e) { return {}; } }
@@ -445,7 +445,7 @@
     box.hidden = false;
     box.value = JSON.stringify(payload);
     box.focus(); box.select();
-    try { document.execCommand("copy"); toast("اتنسخ. ابعته لـ Instinct على واتساب."); } catch (err) {}
+    try { document.execCommand("copy"); toast("اتنسخ."); } catch (err) {}
   }
 
   function editBar() {
@@ -557,7 +557,7 @@
         '<span class="mat-kind">مادة تخصصية</span><h3 class="mat-title">الملخصات لسه متعملتش</h3></div></div>' +
         '<p class="mat-gap-note">مادة «' + esc(s.name) + '» مادة تخصصية في مسارك، وملخصاتها لسه مش على الموقع. ' +
         'مش هنألفها من دماغنا: هنقرا كتاب الطالب الرسمي بتاعها ونكتبها منه، زي باقي المواد، ونحط تحت كل درس المصدر ورقم الصفحة ولينك الكتاب.</p>' +
-        '<p class="mat-gap-note">لو عايزها بسرعة، قول لـ Instinct وهيبدأ فيها.</p></article>';
+        '<p class="mat-gap-note">لو عايزها بسرعة، كلّم مشرف المادة.</p></article>';
       return;
     }
 
