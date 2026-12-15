@@ -2284,3 +2284,36 @@ input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-sele
 .tabs .tab:focus, .tabs .tab:focus-within { outline: none !important; }
 .tabs .tab:focus:not(.is-on), .tabs .tab:focus-within:not(.is-on) { background-color: transparent !important; }
 .tabs .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- جدولي: أسماء دروس بس، من غير مواعيد ---------- */
+.pl-sub{margin:0 0 14px}
+.pl-sub-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;font-weight:900;font-size:15px;color:var(--ink)}
+.pl-all{background:transparent;border:1.5px solid var(--line);color:var(--teal);font-weight:800;font-size:12px;
+  border-radius:999px;padding:5px 12px;cursor:pointer;font-family:inherit}
+.pl-all:hover{border-color:var(--teal)}
+.pl-grid{display:grid;gap:8px}
+.pl-chip{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:11px 13px;cursor:pointer;font-size:14.5px;line-height:1.7;color:var(--ink);
+  transition:border-color .16s,background .16s}
+.pl-chip input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:19px;height:19px;margin:3px 0 0;
+  border:2px solid var(--line);border-radius:6px;background:transparent;cursor:pointer;position:relative}
+.pl-chip input:checked{background:var(--teal);border-color:var(--teal)}
+.pl-chip input:checked::after{content:"";position:absolute;inset:0;margin:auto;width:5px;height:9px;
+  border-right:2.5px solid #04100d;border-bottom:2.5px solid #04100d;transform:rotate(40deg) translateY(-1px)}
+.pl-chip.is-on{border-color:rgba(46,230,182,.5);background:var(--card2)}
+.pl-week{margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.pl-week-h{font-size:13px;font-weight:900;color:var(--pop);letter-spacing:.02em;margin:0 0 10px}
+.pl-row{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(23,61,53,.6)}
+.pl-row:first-of-type{border-top:0}
+.pl-day{flex:0 0 62px;font-size:13px;font-weight:900;color:var(--dim);padding-top:2px}
+.pl-items{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-width:0}
+.pl-item{display:flex;flex-wrap:wrap;gap:7px;align-items:baseline;background:rgba(46,230,182,.07);
+  border:1px solid rgba(23,61,53,.9);border-radius:11px;padding:7px 11px;font-size:14px;line-height:1.65;color:var(--ink)}
+.pl-item b{font-size:11.5px;font-weight:900;color:var(--teal);background:rgba(46,230,182,.12);
+  border:1px solid rgba(46,230,182,.28);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pl-row.is-rev{background:rgba(255,138,61,.07);border-radius:12px;padding:10px 8px;border-top:0;margin-top:6px}
+.pl-rev{font-size:13.5px;font-weight:800;color:var(--pop)}
+.pl-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px}
+.pl-lv{font-family:inherit;font-size:14px;font-weight:900;padding:11px 8px;border-radius:13px;cursor:pointer;
+  background:var(--card);border:1.5px solid var(--line);color:var(--dim);transition:border-color .16s,color .16s,background .16s}
+.pl-lv.is-on{background:rgba(46,230,182,.14);border-color:var(--teal);color:var(--teal)}
