@@ -1,3 +1,2 @@
-/* no-cache passthrough: never caches, removes itself */
+/* network-only worker: no fetch handler, so nothing is ever served from cache */
 self.addEventListener('install',function(){self.skipWaiting();});
-self.addEventListener('activate',function(e){e.waitUntil(self.registration.unregister());});
