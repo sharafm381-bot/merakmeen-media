@@ -45,7 +45,7 @@
   }
   function loadFull(cb) {
     var sc = document.createElement("script");
-    sc.src = "content.js?v=" + (window.BUILD || Date.now());
+    sc.src = "content-idx.js?v=" + (window.BUILD || Date.now());
     sc.async = true;
     sc.onload = function () { window.__mkFull = true; syncContent(); cb(); };
     sc.onerror = function () { cb(); };
@@ -64,7 +64,12 @@
       q.forEach(function (f) { try { f(); } catch (e) {} });
       document.dispatchEvent(new CustomEvent("mk:content"));
     }
-    loadFull(flush);
+    /* الفهرس الخفيف الأول (c/idx.json): بيانات المواد والدروس بدون نصوص النقاط.
+       لو مش موجود، بنرجع لـcontent.js كامل زي الأول. */
+    loadJSON("c/idx.json?v=" + VERSION, function (d) {
+      applyIndex(d);
+      flush();
+    }, function () { loadFull(flush); });
   }
   function needSubject(key, cb) {
     if (!key) { cb(); return; }

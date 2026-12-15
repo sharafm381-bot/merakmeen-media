@@ -238,7 +238,7 @@
 })();
 if (/#\/lesson\//.test(location.hash) && !window.MK_CONTENT && !window.MKNeedSubject) {
   var mkL = document.createElement('script');
-  mkL.src = 'content.js?v=' + (window.BUILD || Date.now());
+  mkL.src = 'content-idx.js?v=' + (window.BUILD || Date.now());
   mkL.onload = function () { window.dispatchEvent(new HashChangeEvent('hashchange')); };
   document.head.appendChild(mkL);
 }
