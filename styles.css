@@ -2317,3 +2317,11 @@ input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-sele
 .pl-lv{font-family:inherit;font-size:14px;font-weight:900;padding:11px 8px;border-radius:13px;cursor:pointer;
   background:var(--card);border:1.5px solid var(--line);color:var(--dim);transition:border-color .16s,color .16s,background .16s}
 .pl-lv.is-on{background:rgba(46,230,182,.14);border-color:var(--teal);color:var(--teal)}
+
+/* كل المواد — شبكة أزرار في صفحة الملخصات */
+.mat-all-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin:0 0 9px;
+  font-family:inherit;color:var(--ink);font-size:15px;font-weight:800;cursor:pointer;text-align:start}
+.mat-all-btn span{font-size:12px;font-weight:700;color:var(--dim)}
+.mat-all-btn:hover{border-color:var(--teal)}
+.mat-tab-all{color:var(--pop);border-color:rgba(255,138,61,.35)}

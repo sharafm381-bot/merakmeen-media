@@ -131,7 +131,8 @@
     ownList().forEach(function (s) {
       if (!s.lessons || !s.lessons.length) return;
       h += '<optgroup label="' + esc(s.name) + '">';
-      s.lessons.forEach(function (L, i) {
+      if (!s) return;
+    s.lessons.forEach(function (L, i) {
         var v = s.name + " — الدرس " + (i + 1) + ": " + L.title;
         h += '<option value="' + esc(v) + '">الدرس ' + ar(i + 1) + " — " + esc(L.title) + "</option>";
       });
@@ -149,6 +150,12 @@
   document.addEventListener("mk:choice", function () {
     var sel = document.getElementById("contact-lesson");
     if (sel) sel.removeAttribute("data-filled");
+  });
+
+  document.addEventListener("mk:content", function () {
+    try {
+      if (document.body && document.body.dataset.view === "material") renderMaterial(matState.key);
+    } catch (e) {}
   });
 
   window.MKNeedContent = needContent;
@@ -194,12 +201,19 @@
 
   function save() { try { localStorage.setItem(PKEY, JSON.stringify(S)); } catch (e) {} }
 
+  /* بعض الصفحات (المكتبة) بتخزّن مفتاح المادة (phy) بدل مفتاح التخصص (physics) — بنوحّدهم هنا */
+  var SUBJ2ELEC = { phy: "physics", math: "math", chem: "chem", prog: "prog", psych: "psych",
+                    acc: "acc", mgmt: "mgmt", it2: "it2", de2: "de2", fr2: "fr2" };
   function choice() {
     try {
       var raw = localStorage.getItem(CKEY);
       if (!raw) return null;
       var v = JSON.parse(raw);
-      if (v && v.track) return v;
+      if (!v || !v.track) return null;
+      if (v.elective && ELECTIVE_SUBJECT[v.elective] === undefined && SUBJ2ELEC[v.elective]) {
+        v.elective = SUBJ2ELEC[v.elective];
+      }
+      return v;
     } catch (e) {}
     return null;
   }
@@ -217,6 +231,7 @@
   function electiveGap() {
     var ch = choice();
     if (!ch) return null;
+    if (!SUBJECTS.length) return null;   /* المحتوى لسه ماوصلش — مش معنى إن المادة مش موجودة */
     var ek = ELECTIVE_SUBJECT[ch.elective];
     if (ek && byKey[ek]) return null;
     return ELECTIVE_NAME[ch.elective] || null;
@@ -465,17 +480,42 @@
   }
 
   function renderMaterial(key) {
-    var subs = ownList();
+    if (!SUBJECTS.length) {
+      /* لسه بنحمّل المحتوى: skeleton وبعدها نرسم تاني — مش بنطلع كارت «مفيش ملخصات» بالغلط */
+      if (key) matState.key = key;
+      var l0 = document.getElementById("mat-list");
+      if (l0) {
+        l0.setAttribute("data-subj", matState.key || "");
+        l0.innerHTML = '<p class="mat-loading">بنحمّل الملخصات…</p>' +
+          '<div class="skel-line w95"></div><div class="skel-line w85"></div><div class="skel-line w60"></div>';
+      }
+      var g0 = document.getElementById("mat-gap");
+      if (g0) g0.hidden = true;
+      needContent(function () { renderMaterial(matState.key); });
+      return;
+    }
+    var own = ownList();
+    var subs = own.slice();
+    var hasOther = SUBJECTS.some(function (x) {
+      return !x.gapOnly && !own.some(function (o) { return o.key === x.key; });
+    });
+    if (hasOther) subs = subs.concat([{ key: "__all", name: "كل المواد", allTab: true }]);
     if (key) matState.key = key;
-    if (!matState.key || !subs.some(function (s) { return s.key === matState.key; })) {
+    var validKey = function (k) {
+      if (!k) return false;
+      if (k === "__all") return hasOther;
+      return SUBJECTS.some(function (x) { return x.key === k; }) ||
+             own.some(function (x) { return x.key === k; });
+    };
+    if (!validKey(matState.key)) {
       var ch = choice() || {};
       var ek = ELECTIVE_SUBJECT[ch.elective];
       var pref = null;
-      subs.forEach(function (x) { if (ek && x.key === ek) pref = x.key; });
-      if (!pref) subs.forEach(function (x) { if (x.gapOnly) pref = x.key; });
-      matState.key = pref || (subs.length ? subs[0].key : null);
+      own.forEach(function (x) { if (ek && x.key === ek) pref = x.key; });
+      if (!pref) own.forEach(function (x) { if (x.gapOnly) pref = x.key; });
+      matState.key = pref || (own.length ? own[0].key : (SUBJECTS.length ? SUBJECTS[0].key : null));
     }
-    if (matState.key && !PART[matState.key]) {
+    if (matState.key && matState.key !== "__all" && matState.key !== "__gap" && !PART[matState.key]) {
       /* المادة لسه مش محمّلة: نفضّي القايمة فورًا ونعرض skeleton باسم المادة الجديدة،
          عشان الطالب ميشوفش دروس المادة اللي قبلها وهو فاكرها المادة الجديدة */
       var tk = matState.key, nm = "";
@@ -502,6 +542,7 @@
     }
     var s = null;
     subs.forEach(function (x) { if (x.key === matState.key) s = x; });
+    if (!s) SUBJECTS.forEach(function (x) { if (x.key === matState.key) s = x; });
 
     var tabs = document.getElementById("mat-tabs");
     if (tabs) {
@@ -509,12 +550,28 @@
       subs.forEach(function (sub) {
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "mat-tab" + (sub.key === matState.key ? " is-on" : "");
+        b.className = "mat-tab" + (sub.key === matState.key ? " is-on" : "") + (sub.allTab ? " mat-tab-all" : "");
         b.setAttribute("data-mat", sub.key);
         b.setAttribute("data-subj", sub.key);
         b.textContent = sub.name;
         tabs.appendChild(b);
       });
+    }
+
+    if (matState.key === "__all") {
+      var extraAll = document.getElementById("mat-extra");
+      if (extraAll) extraAll.innerHTML = "";
+      var headA = document.getElementById("mat-head");
+      if (headA) headA.innerHTML = '<p class="kicker">كل المواد</p><h2 class="section-title">كل مادة وملخصاتها</h2>' +
+        '<p class="mat-book">اختار أي مادة من أي مسار — كل اللي عليها ملخصات على الموقع.</p>';
+      var listAll = document.getElementById("mat-list");
+      if (!listAll) return;
+      listAll.setAttribute("data-subj", "");
+      listAll.innerHTML = SUBJECTS.filter(function (x) { return !x.gapOnly; }).map(function (x) {
+        return '<button type="button" class="mat-all-btn" data-mat="' + x.key + '"><b>' + esc(x.name) + '</b>' +
+               '<span>' + ar((x.lessons || []).length) + ' درس</span></button>';
+      }).join("");
+      return;
     }
 
     var head = document.getElementById("mat-head");
