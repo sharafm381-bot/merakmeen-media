@@ -1,16 +1,36 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261216T0040">
+<html lang="ar" dir="rtl" data-build="20261216T1630">
 <head>
-<meta name="mk-build" content="20261216T0040">
-<script>(function(){try{var m=document.querySelector('meta[name="mk-build"]');var b=m&&m.content;if(!b)return;var k="mk-build",s=null;try{s=localStorage.getItem(k)}catch(e){}try{localStorage.setItem(k,b)}catch(e){}if(s&&s!==b){var g="mk-rl-"+b;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,"1")}catch(e){}try{if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(x){try{caches.delete(x)}catch(e){}})})}}catch(e){}try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})})}}catch(e){}location.reload();return}}catch(e){}try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var v=String((d&&(d.v||d.build||d.version))||"");var mm=v.match(/20\d{6}T\d{4}/);if(mm)v=mm[0];if(!v||v===b)return;var g2="mk-net-"+v;try{if(sessionStorage.getItem(g2))return;sessionStorage.setItem(g2,"1")}catch(e){}var u=location.pathname+"?b="+v+(location.hash||"");location.replace(u);}).catch(function(){});}catch(e){}})();</script>
+<meta name="mk-build" content="20261216T1630">
+<script>/* تحديث ذاتي: نسخة واحدة. مفيش reload لو الصفحة على نفس البيلد، والـscroll بيرجع مكانه */
+(function(){try{
+var m=document.querySelector('meta[name="mk-build"]');var b=m&&m.content;if(!b)return;
+function go(v){try{var g="mk-v-"+v;if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,"1");}catch(e){}
+ try{sessionStorage.setItem("mk-scroll",String(window.scrollY||0));}catch(e){}
+ try{location.replace(location.pathname+"?b="+v+(location.hash||""));}catch(e){}}
+try{var sc=sessionStorage.getItem("mk-scroll");if(sc!==null){sessionStorage.removeItem("mk-scroll");var y=parseInt(sc,10);if(y>0){setTimeout(function(){try{window.scrollTo(0,y);}catch(e){}},70);}}}catch(e){}
+var ctl=("AbortController" in window)?new AbortController():null;
+if(ctl)setTimeout(function(){try{ctl.abort();}catch(e){}},3000);
+fetch("version.json?t="+Date.now(),{cache:"no-store",signal:ctl?ctl.signal:undefined})
+ .then(function(r){return r.json()})
+ .then(function(d){var v=String((d&&(d.v||d.build||d.version))||"");var mm=v.match(/20\d{6}T\d{4}/);if(mm)v=mm[0];if(v&&v!==b)go(v);})
+ .catch(function(){});
+}catch(e){}})();</script>
+
+
+
+
+
+
+
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مراكمين بكالوريا — ملخصات وأسئلة تانية بكالوريا مجانًا</title>
 <meta name="description" content="ملخصات وأسئلة كل دروس تانية بكالوريا (الصف الثاني الثانوي) من كتب الوزارة، لكل المسارات، مجاني وبدون تسجيل.">
-<link rel="canonical" href="https://sharafm381-bot.github.io/merakmeen-media/?b=20261216T0040">
-<link rel="alternate" hreflang="ar-EG" href="https://sharafm381-bot.github.io/merakmeen-media/?b=20261216T0040">
-<link rel="alternate" hreflang="x-default" href="https://sharafm381-bot.github.io/merakmeen-media/?b=20261216T0040">
+<link rel="canonical" href="https://sharafm381-bot.github.io/merakmeen-media/?b=20261216T1630">
+<link rel="alternate" hreflang="ar-EG" href="https://sharafm381-bot.github.io/merakmeen-media/?b=20261216T1630">
+<link rel="alternate" hreflang="x-default" href="https://sharafm381-bot.github.io/merakmeen-media/?b=20261216T1630">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#061815">
 <meta name="author" content="ميدو">
@@ -262,13 +282,15 @@ body[data-view="welcome"] .snum{display:none} /* مؤقت: رقم القسم ل�
   .nx .nx-burger{width:38px;height:34px;padding:0 8px}
 }
 </style>
-<link rel="stylesheet" href="app.css?v=20261215T2330" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="app.css?v=20261215T2330"></noscript>
+<link rel="stylesheet" href="app.css?v=20261216T1630" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="app.css?v=20261216T1630"></noscript>
 
 
 
 </head>
 <body data-view="welcome">
+<div class="mkstrip"><nav class="mkstrip-in" aria-label="أقسام الموقع"><button type="button" class="mkstrip-tab" data-go="welcome">المسارات</button><button type="button" class="mkstrip-tab" data-go="guide">الدليل</button><button type="button" class="mkstrip-tab" data-go="material">الملخصات</button><button type="button" class="mkstrip-tab" data-go="quiz">أسئلة</button><button type="button" class="mkstrip-tab" data-go="assess">التقييمات</button><button type="button" class="mkstrip-tab" data-go="research">المشروعات البحثية</button><button type="button" class="mkstrip-tab" data-go="progress">تقدمي</button><button type="button" class="mkstrip-tab" data-go="plan">جدولي</button></nav></div>
+
 <div class="sprog" id="sprog" aria-hidden="true"></div>
 <div class="snum" id="snum" aria-hidden="true"><b id="snum-i">01</b><span>/</span><span id="snum-t">08</span></div>
 <script>
@@ -290,8 +312,8 @@ body[data-view="welcome"] .snum{display:none} /* مؤقت: رقم القسم ل�
     <svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#061815"/><rect x="14.9" y="17.6" width="28" height="8" rx="4" fill="#2ee6b6"/><rect x="17.1" y="27.8" width="32.2" height="8.3" rx="4.15" fill="#18a584"/><rect x="14.5" y="38.1" width="34.9" height="8.3" rx="4.15" fill="#0f7360"/></svg>
     <span>مراكمين بكالوريا</span>
   </a>
-  <nav class="hdr-nav"><a href="#nx-how" data-land="nx-how">إزاي بنشتغل</a><a href="#nx-free" data-land="nx-free">مجانًا؟</a><a href="#" data-go="material">المواد</a></nav>
-  <a class="pill ghost" href="library.html?v=20261215T1945&b=20261216T0040">المكتبة</a>
+  <nav class="hdr-nav"><a href="#nx-how" data-land="nx-how">إزاي بنشتغل</a><a href="#nx-free" data-land="nx-free">مجانًا؟</a><a href="#" data-go="material">الملخصات</a></nav>
+    <a class="pill ghost" href="library.html?v=20261215T1945&b=20261216T1630">المكتبة</a>
   <a class="pill hdr-cta" href="#nx-tracks" id="nx-start-2">ابدأ دلوقتي</a>
   <button class="nx-burger" id="nx-burger" type="button" aria-label="أقسام الموقع" aria-expanded="false" aria-controls="nx-menu"><span></span><span></span><span></span></button>
 <div class="nx-menu" id="nx-menu" hidden>
@@ -307,7 +329,7 @@ body[data-view="welcome"] .snum{display:none} /* مؤقت: رقم القسم ل�
     <button type="button" class="tab" data-go="plan" id="tab-plan">جدولي</button>
     <button type="button" class="tab" data-go="invite">دعوة صحابك</button>
     <button type="button" class="tab" data-go="contact">اتصل بنا</button>
-    <a class="tab" href="library.html?v=20261215T1400&b=20261216T0040">المكتبة</a>
+    <a class="tab" href="library.html?v=20261215T1400&b=20261216T1630">المكتبة</a>
   </div>
 </nav>
 </div></div></div></div>
@@ -345,7 +367,7 @@ body[data-view="welcome"] .snum{display:none} /* مؤقت: رقم القسم ل�
   <div class="skel-line w95"></div>
   <div class="skel-line w60"></div>
 </div>
-<script src="js/inl-index-1.js?v=20261215T2330" defer></script>
+<script src="js/inl-index-1.js?v=20261216T1630" defer></script>
   <section class="view view-welcome" id="view-welcome">
 <div class="nx nx-hero"><header class="hero">
   <div class="wrap">
@@ -1117,8 +1139,8 @@ body[data-view="welcome"] .snum{display:none} /* مؤقت: رقم القسم ل�
     <div class="wrap">
       <header class="view-head">
         <p class="kicker">جدولي</p>
-        <h2 class="view-title">اختار دروسك، وخد جدول بالأسماء</h2>
-        <p class="view-lede">مفيش مواعيد ولا ساعات. علّم الدروس اللي وراك من كل مادة، وقولنا مراكم قد إيه، والموقع يرتّبها لك أسبوع بأسبوع بأسماء الدروس، وآخر يوم في الأسبوع مراجعة.</p>
+        <h2 class="view-title">اختار دروسك، وخد جدول بأسماء الدروس ووقتها</h2>
+        <p class="view-lede">كل جلسة في الجدول بوقتها وجنبها اسم الدرس. علّم الدروس اللي وراك من كل مادة، وقولنا مراكم قد إيه، والموقع يرتّبها لك أسبوع بأسبوع، وآخر يوم في الأسبوع مراجعة.</p>
       </header>
 
       <div class="plan-setup" id="plan-setup">
@@ -1141,7 +1163,7 @@ body[data-view="welcome"] .snum{display:none} /* مؤقت: رقم القسم ل�
 
       <div class="plan-result" id="plan-result" hidden>
         <div class="plan-result-head">
-          <h2 class="dayplan-h">جدولك بالأسماء</h2>
+          <h2 class="dayplan-h">جدولك بالوقت</h2>
           <p class="plan-sum" id="plan-sum"></p>
           <div class="plan-actions">
             <button class="btn ghost" type="button" id="plan-back">عدّل الاختيارات</button>
@@ -1322,23 +1344,23 @@ body[data-view="welcome"] .snum{display:none} /* مؤقت: رقم القسم ل�
   </div>
 </footer>
 
-<script src="script.js?v=20261216T0040" defer></script>
-<script src="dictation.js?v=20261216T0040" defer></script>
-<script src="learn.js?v=20261216T0040" defer></script>
-<script src="encourage.js?v=20261214T2235" defer></script>
-<script src="stats.js?v=20261214T2235" defer></script>
-<script src="quotes-data.js?v=20261214T2235" defer></script>
-<script src="quotes-card.js?v=20261214T2235" defer></script>
-<script src="media-fallback.js?v=20261216T0040" defer></script>
-<script src="essay-check.js?v=20261214T2235" defer></script>
-<script src="lesson.js?v=20261214T2235" defer></script>
-<script src="parts.js?v=20261216T0040" defer></script>
-<script src="daily-log.js?v=20261216T0040" defer></script>
-  <script src="mkscroll.js?v=20261216T0040" defer></script>
-<script src="js/inl-index-2.js?v=20261215T2330" defer></script>
-<script src="js/inl-index-3.js?v=20261215T2330" defer></script>
-<script src="js/inl-index-4.js?v=20261215T2330" defer></script>
-<script defer src="motivation.js?v=20261216T0040"></script>
+<script src="script.js?v=20261216T1630" defer></script>
+<script src="dictation.js?v=20261216T1630" defer></script>
+<script src="learn.js?v=20261216T1630" defer></script>
+<script src="encourage.js?v=20261216T1630" defer></script>
+<script src="stats.js?v=20261216T1630" defer></script>
+<script src="quotes-data.js?v=20261216T1630" defer></script>
+<script src="quotes-card.js?v=20261216T1630" defer></script>
+<script src="media-fallback.js?v=20261216T1630" defer></script>
+<script src="essay-check.js?v=20261216T1630" defer></script>
+<script src="lesson.js?v=20261216T1630" defer></script>
+<script src="parts.js?v=20261216T1630" defer></script>
+<script src="daily-log.js?v=20261216T1630" defer></script>
+  <script src="mkscroll.js?v=20261216T1630" defer></script>
+<script src="js/inl-index-2.js?v=20261216T1630" defer></script>
+<script src="js/inl-index-3.js?v=20261216T1630" defer></script>
+<script src="js/inl-index-4.js?v=20261216T1630" defer></script>
+<script defer src="motivation.js?v=20261216T1630"></script>
 <script>
 /* مسح بيانات الجهاز: الاسم والمسار. بيدوس مرة يبقى «متأكد؟»، وبعدها بيمسح ويرجع لأول الصفحة. */
 (function () {
@@ -1384,15 +1406,15 @@ body[data-view="welcome"] .snum{display:none} /* مؤقت: رقم القسم ل�
 </script>
 <script>
 /* تسجيل الـservice worker + تحديث فوري.
-   - التسجيل بـ updateViaCache:"none" عشان المتصفح ميجيبش sw.js?v=20261216T0040 من كاش HTTP قديم.
-   - بنسأل السيرفر عن رقم النسخة (version.json?v=20261216T0040) ولو مختلف عن اللي في الصفحة بنعمل تحديث مرة واحدة.
+   - التسجيل بـ updateViaCache:"none" عشان المتصفح ميجيبش sw.js?v=20261216T1630 من كاش HTTP قديم.
+   - بنسأل السيرفر عن رقم النسخة (version.json?v=20261216T1630) ولو مختلف عن اللي في الصفحة بنعمل تحديث مرة واحدة.
    - لو الـservice worker الجديد مسك الصفحة (controllerchange) بنعمل reload مرة واحدة.
    - المسارات نسبية عشان يشتغل على أي دومين. لو المتصفح مش داعم، مفيش أي مشكلة. */
-var BUILD = "20261216T0040";
+var BUILD = "20261216T1630";
 (function () {
   function checkBuild() {
     if (!window.fetch) return;
-    fetch("./version.json?v=20261216T0040?t=" + Date.now(), { cache: "no-store" })
+    fetch("./version.json?v=20261216T1630?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.v || j.v === "merakmeen-" + BUILD) return;
@@ -1420,7 +1442,7 @@ var BUILD = "20261216T0040";
       location.reload();
     });
     window.addEventListener("load", function () {
-      try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{var u=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||"";if(u.indexOf("sw-20261216T0040.js")===-1)r.unregister();}catch(e){}});});}catch(e){}navigator.serviceWorker.register("./sw-20261216T0040.js", { scope: "./", updateViaCache: "none" })
+      try{navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{var u=(r.active&&r.active.scriptURL)||(r.waiting&&r.waiting.scriptURL)||(r.installing&&r.installing.scriptURL)||"";if(u.indexOf("sw-20261216T1630.js")===-1)r.unregister();}catch(e){}});});}catch(e){}navigator.serviceWorker.register("./sw-20261216T1630.js", { scope: "./", updateViaCache: "none" })
         .then(function (reg) {
           try { reg.update(); } catch (e) {}
           document.addEventListener("visibilitychange", function () {
@@ -1437,7 +1459,7 @@ var BUILD = "20261216T0040";
   }
 })();
 </script>
-<script src="js/inl-index-5.js?v=20261215T2330" defer></script>
+<script src="js/inl-index-5.js?v=20261216T1630" defer></script>
 
 
 <script>
@@ -1465,11 +1487,11 @@ var BUILD = "20261216T0040";
 
 <a data-deed-badge href="https://deed.page/?ref=badge" target="_blank" rel="noopener nofollow" aria-label="Published with deed.page" style="all:initial;position:fixed;right:10px;bottom:10px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:4px 8px;border-radius:6px;background:rgba(22,20,15,.78);color:#f6f3ec;font:500 11px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.9">Published with deed.page</a><a data-deed-report href="https://deed.page/abuse?site=merakmeen-baccalaureate-k7m2" target="_blank" rel="noopener nofollow" aria-label="Report abuse on this site" style="all:initial;position:fixed;right:10px;bottom:38px;z-index:2147483647;box-sizing:border-box;display:inline-block;padding:2px 6px;border-radius:5px;background:rgba(22,20,15,.6);color:#f6f3ec;font:500 10px/1.3 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;opacity:.75">Report abuse</a><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"efc34520169c43cfa7c51e800c8964c8","r":1,"spa":2}' crossorigin="anonymous"></script>
 
-<script src="js/inl-index-6.js?v=20261215T2330" defer></script>
+<script src="js/inl-index-6.js?v=20261216T1630" defer></script>
 
-<script src="js/inl-index-7.js?v=20261215T2330" defer></script>
+<script src="js/inl-index-7.js?v=20261216T1630" defer></script>
 
-<script src="js/inl-index-8.js?v=20261215T2330" defer></script>
+<script src="js/inl-index-8.js?v=20261216T1630" defer></script>
 <script>
 /* لينك الدرس المباشر: نعرض skeleton فورًا بدل شاشة المسارات، ونشيله أول ما الدرس يرسم */
 (function(){
@@ -1492,7 +1514,7 @@ var BUILD = "20261216T0040";
   else setTimeout(restore, 300);
 })();
 </script>
-<script src="js/inl-index-9.js?v=20261215T2330" defer></script>
+<script src="js/inl-index-9.js?v=20261216T1630" defer></script>
 
 
 <script>
@@ -1546,16 +1568,72 @@ var BUILD = "20261216T0040";
   }
 })();
 </script>
-<script src="touchline.js?v=20261216T0040" defer></script>
-<script src="posters.js?v=20261216T0040" defer></script>
+<script src="touchline.js?v=20261216T1630" defer></script>
+<script src="posters.js?v=20261216T1630" defer></script>
 <script id="mk-bfix">(function(){var B=(document.documentElement.getAttribute('data-build')||'').trim();if(!B)return;
 function fix(a){try{var x=new URL(a,location.href);if(x.origin!==location.origin)return;if(/\.(css|js|png|jpe?g|svg|mp4|json|webp|ico|woff2?|txt|xml)$/i.test(x.pathname))return;
 x.searchParams.set('b',B);return x.href}catch(e){return}}
 document.addEventListener('click',function(e){var t=e.target;var a=t&&t.closest?t.closest('a[href]'):null;if(!a)return;
 var h=a.getAttribute('href');if(!h||/^(#|mailto:|tel:|javascript:|data:)/i.test(h))return;var n=fix(a.href);if(n)a.setAttribute('href',n);},true);
 try{var u=new URL(location.href);if(u.origin===location.origin&&u.searchParams.get('b')!==B){u.searchParams.set('b',B);history.replaceState(null,'',u.href);}}catch(e){}
-})();</script><script src="motion.js?v=20261216T0040" defer></script>
-<script src="plan-companion.js?v=7" defer></script>
+})();</script><script src="motion.js?v=20261216T1630" defer></script>
+<script src="motion-plus.js?v=20261216T1630" defer></script>
+<script src="plan-companion.js?v=20261216T1630" defer></script>
+<script>/* فتح ملخصات مادة معينة من لينك: ?subj=phy#/material */
+(function(){try{
+var m=/[?&]subj=([a-z0-9]+)/.exec(location.search);if(!m)return;var k=m[1],n=0,fb=false;
+function toCard(){
+  var lst=document.getElementById("mat-list");if(!lst)return false;
+  var c=lst.querySelector('[data-subj="'+k+'"]')||lst.querySelector('[data-key="'+k+'"]');
+  if(!c)return false;
+  try{c.scrollIntoView({block:"center"});}catch(e){}
+  c.style.transition="box-shadow .5s";c.style.boxShadow="0 0 0 3px #ff8a3d";
+  setTimeout(function(){c.style.boxShadow="";},1800);
+  return true;
+}
+var iv=setInterval(function(){
+  n++;
+  if(document.body.getAttribute("data-view")!=="material"){
+    var g=document.querySelector('[data-go="material"]');if(g){try{g.click();}catch(e){}}
+  }
+  var tb=document.getElementById("mat-tabs");if(!tb)return;
+  var b=tb.querySelector('[data-mat="'+k+'"]');
+  if(!b&&n>12&&!fb){var all=tb.querySelector('[data-mat="__all"]');if(all){fb=true;try{all.click();}catch(e){}}}
+  if(b){if(!b.classList.contains("is-on")){try{b.click();}catch(e){}}else{setTimeout(toCard,400);clearInterval(iv);}}
+  else if(fb){if(toCard())clearInterval(iv);}
+  if(n>80)clearInterval(iv);
+},150);
+}catch(e){}})();</script>
+<script>/* deep link: ?go=view أو ?subj=key#/material */
+(function(){try{
+var g=/[?&]go=([a-z]+)/.exec(location.search), m=/[?&]subj=([a-z0-9]+)/.exec(location.search);
+if(!g&&!m)return;
+var view=g?g[1]:null,k=m?m[1]:null,n=0;
+var iv=setInterval(function(){
+  n++;
+  if(view&&document.body.getAttribute("data-view")!==view){var b=document.querySelector('[data-go="'+view+'"]');if(b){try{b.click();}catch(e){}}}
+  if(k){
+    if(document.body.getAttribute("data-view")!=="material"){var b2=document.querySelector('[data-go="material"]');if(b2){try{b2.click();}catch(e){}}}
+    var tb=document.getElementById("mat-tabs");
+    if(tb){
+      var t=tb.querySelector('[data-mat="'+k+'"]');
+      if(!t&&n>10){var all=tb.querySelector('[data-mat="__all"]');if(all){try{all.click();}catch(e){}}}
+      if(t&&!t.classList.contains("is-on")){try{t.click();}catch(e){}}
+      if(t&&t.classList.contains("is-on"))clearInterval(iv);
+    }
+  } else if(view&&document.body.getAttribute("data-view")===view){clearInterval(iv);}
+  if(n>60)clearInterval(iv);
+},150);
+}catch(e){}})();</script>
+<script>/* تحديد التاب الحالي في شريط الأقسام */
+(function(){try{
+function sync(){var v=document.body.getAttribute("data-view");
+ document.querySelectorAll(".mkstrip .mkstrip-tab").forEach(function(b){
+   var g=b.getAttribute("data-go"); if(g) b.classList.toggle("is-on",g===v);
+ });}
+new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["data-view"]});
+document.addEventListener("DOMContentLoaded",sync);setTimeout(sync,300);setTimeout(sync,1500);
+}catch(e){}})();</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"efc34520169c43cfa7c51e800c8964c8","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

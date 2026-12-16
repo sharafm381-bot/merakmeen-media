@@ -1,8 +1,28 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261216T0040">
+<html lang="ar" dir="rtl" data-build="20261216T1630">
 <head>
-<meta name="mk-build" content="20261216T0040">
-<script>(function(){try{var m=document.querySelector('meta[name="mk-build"]');var b=m&&m.content;if(!b)return;var k="mk-build",s=null;try{s=localStorage.getItem(k)}catch(e){}try{localStorage.setItem(k,b)}catch(e){}if(s&&s!==b){var g="mk-rl-"+b;try{if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,"1")}catch(e){}try{if(window.caches&&caches.keys){caches.keys().then(function(ks){ks.forEach(function(x){try{caches.delete(x)}catch(e){}})})}}catch(e){}try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){try{r.unregister()}catch(e){}})})}}catch(e){}location.reload();return}}catch(e){}try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var v=String((d&&(d.v||d.build||d.version))||"");var mm=v.match(/20\d{6}T\d{4}/);if(mm)v=mm[0];if(!v||v===b)return;var g2="mk-net-"+v;try{if(sessionStorage.getItem(g2))return;sessionStorage.setItem(g2,"1")}catch(e){}var u=location.pathname+"?b="+v+(location.hash||"");location.replace(u);}).catch(function(){});}catch(e){}})();</script>
+<meta name="mk-build" content="20261216T1630">
+<script>/* تحديث ذاتي: نسخة واحدة. مفيش reload لو الصفحة على نفس البيلد، والـscroll بيرجع مكانه */
+(function(){try{
+var m=document.querySelector('meta[name="mk-build"]');var b=m&&m.content;if(!b)return;
+function go(v){try{var g="mk-v-"+v;if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,"1");}catch(e){}
+ try{sessionStorage.setItem("mk-scroll",String(window.scrollY||0));}catch(e){}
+ try{location.replace(location.pathname+"?b="+v+(location.hash||""));}catch(e){}}
+try{var sc=sessionStorage.getItem("mk-scroll");if(sc!==null){sessionStorage.removeItem("mk-scroll");var y=parseInt(sc,10);if(y>0){setTimeout(function(){try{window.scrollTo(0,y);}catch(e){}},70);}}}catch(e){}
+var ctl=("AbortController" in window)?new AbortController():null;
+if(ctl)setTimeout(function(){try{ctl.abort();}catch(e){}},3000);
+fetch("version.json?t="+Date.now(),{cache:"no-store",signal:ctl?ctl.signal:undefined})
+ .then(function(r){return r.json()})
+ .then(function(d){var v=String((d&&(d.v||d.build||d.version))||"");var mm=v.match(/20\d{6}T\d{4}/);if(mm)v=mm[0];if(v&&v!==b)go(v);})
+ .catch(function(){});
+}catch(e){}})();</script>
+
+
+
+
+
+
+
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,8 +57,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <h1>وصلت رسالتك</h1>
     <p>شكرًا — رسالتك وصلت. لو محتاجين نتواصل معاك هنرجع لك على اللي كتبته.</p>
   </div>
-<script src="touchline.js?v=20261216T0040" defer></script>
-<script src="posters.js?v=20261216T0040" defer></script>
+<script src="touchline.js?v=20261216T1630" defer></script>
+<script src="posters.js?v=20261216T1630" defer></script>
 <script id="mk-bfix">(function(){var B=(document.documentElement.getAttribute('data-build')||'').trim();if(!B)return;
 function fix(a){try{var x=new URL(a,location.href);if(x.origin!==location.origin)return;if(/\.(css|js|png|jpe?g|svg|mp4|json|webp|ico|woff2?|txt|xml)$/i.test(x.pathname))return;
 x.searchParams.set('b',B);return x.href}catch(e){return}}

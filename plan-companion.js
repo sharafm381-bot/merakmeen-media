@@ -24,8 +24,11 @@
   }
   function paint() {
     var day = today();
-    if (!day || !(day.items || []).length) { if (root) root.hidden = true; return; }
+    /* الحاجة بتظهر في شاشة الجدول بس — أي شاشة تانية بتخفيها */
+    if (document.body.getAttribute("data-view") !== "plan") { if (root) root.hidden = true; try { document.body.classList.remove("pw-on"); } catch (e) {} return; }
+    if (!day || !(day.items || []).length) { if (root) root.hidden = true; try { document.body.classList.remove("pw-on"); } catch (e) {} return; }
     if (root) root.hidden = false;
+    try { document.body.classList.add("pw-on"); } catch (e) {}
     var c = counts(day);
     pill.textContent = "مهام النهاردة: " + pwNum(c.total) + " — خلصت " + pwNum(c.done);
     var d = doneList(), html = "";
@@ -76,7 +79,7 @@
     t.className = "pw-toast";
     t.textContent = c.done ? ("خلصت " + pwNum(c.done) + " من " + pwNum(c.total) + " النهاردة — فاضل " + pwNum(c.total - c.done) + ". كمّل.")
                            : ("فاضل لك " + pwNum(c.total) + " دروس النهاردة. ابدأ بأي واحد فيهم.");
-    document.body.appendChild(t);
+    (root || document.body).appendChild(t);
     setTimeout(function () { t.classList.add("is-out"); }, 6000);
     setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 7000);
   }
@@ -97,7 +100,7 @@
         var t = document.createElement("div");
         t.className = "pw-toast";
         t.textContent = "فاضل لك " + pwNum(c.total - c.done) + " من " + pwNum(c.total) + " النهاردة. خلصت " + pwNum(c.done) + " لحد دلوقتي.";
-        document.body.appendChild(t);
+        (root || document.body).appendChild(t);
         setTimeout(function () { t.classList.add("is-out"); }, 6000);
         setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 7000);
       }
@@ -108,5 +111,6 @@
       setTimeout(nudge, 1200);
     });
   }
+  document.addEventListener("mk:view", function () { if (root) paint(); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
