@@ -1,0 +1,110 @@
+/* ===== صفحة الحساب (account.html) — محلية بالكامل، تصميم من نفس لغة الموقع ===== */
+.acc-wrap{max-width:520px;margin:0 auto;padding:22px 18px 70px}
+.acc-head{margin:0 0 18px}
+.acc-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:var(--teal);
+  background:rgba(46,230,182,.10);border:1px solid rgba(46,230,182,.28);border-radius:999px;padding:5px 12px;margin:0 0 12px}
+.acc-title{font-size:clamp(24px,6.4vw,32px);line-height:1.35;letter-spacing:-.8px;font-weight:900;color:#fff;margin:0 0 10px;padding-bottom:13px;position:relative}
+.acc-title::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:110px;height:5px;border-radius:4px;
+  background:linear-gradient(90deg,#2ee6b6,#ff8a3d);transform-origin:right center;animation:mkAccLine 2.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes mkAccLine{0%{transform:scaleX(.35)}55%{transform:scaleX(1)}100%{transform:scaleX(.35)}}
+.acc-lede{color:var(--dim);font-size:13.5px;line-height:1.95;margin:0 0 18px}
+
+/* تبويبين */
+.acc-tabs{display:flex;gap:8px;margin:0 0 18px}
+.acc-tab{flex:1 1 0;text-align:center;font-family:inherit;font-size:14px;font-weight:900;padding:11px 12px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--dim);cursor:pointer;transition:border-color .16s,color .16s}
+.acc-tab:hover{border-color:var(--teal);color:var(--ink)}
+.acc-tab.is-on{background:var(--pop);border-color:var(--pop);color:var(--pop-ink);box-shadow:2px 2px 0 #04100d}
+
+/* فورم */
+.acc-form{display:grid;gap:14px}
+.acc-f{display:grid;gap:7px}
+.acc-lbl{font-size:12.5px;font-weight:900;color:var(--ink)}
+.acc-lbl small{display:block;font-weight:700;color:var(--dim);font-size:11.5px;margin-top:3px}
+.acc-in{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:#04100d;border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 14px;line-height:1.6;transition:border-color .16s}
+.acc-in::placeholder{color:#5f7d76}
+.acc-in:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,230,182,.14)}
+.acc-in[dir=ltr]{text-align:left}
+.acc-hint{font-size:11.5px;color:var(--dim);font-weight:700;line-height:1.7;margin:0}
+.acc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* اختيارات (لغة/مسار) */
+.acc-opts{display:grid;gap:9px}
+.acc-opts.two{grid-template-columns:1fr 1fr}
+.acc-opt{position:relative;display:flex;align-items:flex-start;gap:9px;background:var(--card);border:1.5px solid var(--line);
+  border-radius:14px;padding:12px 13px;cursor:pointer;transition:border-color .16s,transform .16s}
+.acc-opt:hover{border-color:rgba(46,230,182,.5)}
+.acc-opt input{position:absolute;opacity:0;pointer-events:none}
+.acc-opt b{display:block;font-size:13.5px;font-weight:900;color:var(--ink);line-height:1.6}
+.acc-opt span{display:block;font-size:11.5px;color:var(--dim);font-weight:700;line-height:1.7;margin-top:2px}
+.acc-opt .acc-dot{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:3px;position:relative}
+.acc-opt.is-on{border-color:var(--teal);background:rgba(46,230,182,.09)}
+.acc-opt.is-on .acc-dot{border-color:var(--teal);background:var(--teal)}
+.acc-opt.is-on .acc-dot::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#04100d}
+
+/* كروت كبيرة (نسخة ب) */
+.acc-big{display:grid;gap:10px}
+.acc-big.two{grid-template-columns:1fr 1fr}
+.acc-big-card{position:relative;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:16px 15px;cursor:pointer;transition:border-color .16s,transform .16s;text-align:start}
+.acc-big-card:hover{transform:translateY(-2px);border-color:rgba(46,230,182,.5)}
+.acc-big-card input{position:absolute;opacity:0;pointer-events:none}
+.acc-big-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(46,230,182,.12);
+  border:1px solid var(--line);font-size:18px;margin:0 0 10px}
+.acc-big-card b{display:block;font-size:14.5px;font-weight:900;color:var(--ink);line-height:1.5}
+.acc-big-card span{display:block;font-size:11.5px;color:var(--dim);font-weight:700;line-height:1.7;margin-top:4px}
+.acc-big-card.is-on{border-color:var(--teal);background:rgba(46,230,182,.08);box-shadow:0 0 0 3px rgba(46,230,182,.12)}
+.acc-big-card.is-on .acc-big-ico{background:var(--teal);color:#04100d;border-color:var(--teal)}
+
+/* أزرار */
+.acc-btn{display:block;width:100%;font-family:inherit;font-size:15.5px;font-weight:900;color:var(--pop-ink);background:var(--pop);
+  border:2px solid #061815;border-radius:999px;padding:14px 20px;cursor:pointer;box-shadow:4px 4px 0 #04100d;
+  transition:transform .16s,box-shadow .16s}
+.acc-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #04100d}
+.acc-btn[disabled]{opacity:.6;cursor:default;transform:none;box-shadow:3px 3px 0 #04100d}
+.acc-btn-ghost{display:block;width:100%;font-family:inherit;font-size:14px;font-weight:900;color:var(--ink);background:transparent;
+  border:1.5px solid var(--line);border-radius:999px;padding:12px 18px;cursor:pointer;transition:border-color .16s,color .16s}
+.acc-btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.acc-linkbtn{font-family:inherit;background:none;border:0;color:var(--teal);font-size:13px;font-weight:900;cursor:pointer;padding:4px 0;text-align:start}
+.acc-actions{display:grid;gap:9px;margin-top:4px}
+.acc-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+
+/* رسايل */
+.acc-msg{border-radius:14px;padding:11px 14px;font-size:13px;line-height:1.85;font-weight:800;margin:0}
+.acc-msg.err{background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.4);color:#ffc9c9}
+.acc-msg.ok{background:rgba(46,230,182,.10);border:1px solid rgba(46,230,182,.32);color:#c8f4e8}
+.acc-msg.note{background:var(--card);border:1px solid var(--line);color:var(--dim);font-weight:700;font-size:12px}
+
+/* خطوات (نسخة ب) */
+.acc-steps{display:flex;align-items:center;gap:8px;margin:0 0 16px}
+.acc-step{flex:1 1 0;height:5px;border-radius:4px;background:var(--line)}
+.acc-step.is-on{background:linear-gradient(90deg,#2ee6b6,#ff8a3d)}
+.acc-stepn{font-size:11.5px;font-weight:900;color:var(--dim);white-space:nowrap}
+
+/* بروفايل */
+.acc-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.acc-me{display:flex;align-items:center;gap:13px;margin:0 0 16px}
+.acc-ava{flex:0 0 auto;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--pop);
+  color:var(--pop-ink);font-size:26px;font-weight:900;line-height:1;padding-top:2px}
+.acc-me-b{min-width:0}
+.acc-me-b b{display:block;font-size:17px;font-weight:900;color:#fff;line-height:1.5}
+.acc-me-b span{display:block;font-size:12.5px;color:var(--dim);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
+.acc-rows{display:grid;gap:8px;margin:0 0 16px}
+.acc-rowline{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#04100d;border:1px solid var(--line);
+  border-radius:14px;padding:11px 13px}
+.acc-rowline i{font-style:normal;font-size:12px;color:var(--dim);font-weight:800}
+.acc-rowline b{font-size:13px;color:var(--ink);font-weight:900}
+.acc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.acc-tile{background:#04100d;border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+.acc-tile b{display:block;font-size:19px;font-weight:900;color:var(--pop);line-height:1.3}
+.acc-tile span{display:block;font-size:10.5px;color:var(--dim);font-weight:800;margin-top:2px}
+
+/* لينك الحساب في الهيدر */
+.acc-link{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1.5px solid var(--line);background:transparent;
+  color:var(--ink);font-size:13px;font-weight:900;padding:7px 12px;text-decoration:none;white-space:nowrap;transition:border-color .16s,color .16s}
+.acc-link:hover{border-color:var(--teal);color:var(--teal)}
+.acc-link svg{width:15px;height:15px;display:block;flex:0 0 auto}
+@media(max-width:430px){ .acc-link span{display:none} .acc-link{padding:8px 10px} }
+
+@media(prefers-reduced-motion:reduce){ .acc-title::after{animation:none} }

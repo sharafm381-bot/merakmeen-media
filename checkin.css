@@ -1,0 +1,17 @@
+/* كارت المتابعة — «خلصت قد إيه النهاردة؟» */
+.mkci{position:fixed;inset-inline:10px;bottom:48px;z-index:2147483000;display:flex;justify-content:center;pointer-events:none;transform:translateY(140%);transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.mkci.is-on{transform:translateY(0)}
+.mkci-box{pointer-events:auto;width:100%;max-width:430px;background:linear-gradient(165deg,#0e2f27,#0b2620);border:1px solid #173d35;border-radius:22px;padding:14px 14px 13px;box-shadow:0 22px 50px -22px #000,6px 6px 0 #04100d}
+.mkci-top{display:flex;align-items:flex-start;gap:9px}
+.mkci-t{flex:1 1 auto;min-width:0}
+.mkci-k{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#2ee6b6;background:rgba(46,230,182,.10);border:1px solid rgba(46,230,182,.28);border-radius:999px;padding:3px 9px;line-height:1.5}
+.mkci-k i{width:5px;height:5px;border-radius:99px;background:#2ee6b6;display:block}
+.mkci-q{display:block;font-size:15px;font-weight:900;color:#eaf7f3;margin-top:7px;line-height:1.55}
+.mkci-x{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(23,61,53,.6);border:1px solid #173d35;color:#9fbdb5;font-size:15px;font-weight:900;line-height:1;padding:0;cursor:pointer}
+.mkci-opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.mkci-o{flex:1 1 auto;min-width:calc(50% - 7px);border:1px solid #173d35;background:#0b2620;color:#eaf7f3;border-radius:14px;padding:9px 10px;font:inherit;font-size:12.5px;font-weight:800;line-height:1.45;cursor:pointer;transition:transform .14s,border-color .14s,background .14s}
+.mkci-o:active{transform:translateY(1px)}
+.mkci-o.is-pick{background:rgba(46,230,182,.14);border-color:#2ee6b6;color:#2ee6b6}
+.mkci-thanks{margin-top:11px;font-size:12.5px;color:#9fbdb5;line-height:1.7}
+.mkci-thanks b{color:#2ee6b6}
+@media (prefers-reduced-motion:reduce){.mkci{transition:none}}
