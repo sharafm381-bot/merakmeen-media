@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-build="20261216T1630">
+<html lang="ar" dir="rtl" data-build="20261217T0210">
 <head>
-<meta name="mk-build" content="20261216T1630">
+<meta name="mk-build" content="20261217T0210">
 <script>/* تحديث ذاتي: نسخة واحدة. مفيش reload لو الصفحة على نفس البيلد، والـscroll بيرجع مكانه */
 (function(){try{
 var m=document.querySelector('meta[name="mk-build"]');var b=m&&m.content;if(!b)return;
 function go(v){try{var g="mk-v-"+v;if(sessionStorage.getItem(g))return;sessionStorage.setItem(g,"1");}catch(e){}
  try{sessionStorage.setItem("mk-scroll",String(window.scrollY||0));}catch(e){}
- try{location.replace(location.pathname+"?b="+v+(location.hash||""));}catch(e){}}
+ try{location.replace(location.pathname+(location.hash||""));}catch(e){}}
 try{var sc=sessionStorage.getItem("mk-scroll");if(sc!==null){sessionStorage.removeItem("mk-scroll");var y=parseInt(sc,10);if(y>0){setTimeout(function(){try{window.scrollTo(0,y);}catch(e){}},70);}}}catch(e){}
 var ctl=("AbortController" in window)?new AbortController():null;
 if(ctl)setTimeout(function(){try{ctl.abort();}catch(e){}},3000);
@@ -26,7 +26,7 @@ fetch("version.json?t="+Date.now(),{cache:"no-store",signal:ctl?ctl.signal:undef
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, follow">
 <title>وصلت الرسالة — مراكمين بكالوريا</title>
 <style>
 
@@ -51,14 +51,15 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 <meta name="twitter:title" content="مراكمين بكالوريا — ملخصات وأسئلة تانية بكالوريا مجانًا">
 <meta name="twitter:description" content="ملخصات وأسئلة كل دروس تانية بكالوريا (الصف الثاني الثانوي) من كتب الوزارة، لكل المسارات، مجاني وبدون تسجيل.">
 <meta name="twitter:image" content="https://sharafm381-bot.github.io/merakmeen-media/og.png?v=20261215T1330">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23061815'/%3E%3Crect x='14.9' y='17.6' width='28' height='8' rx='4' fill='%232ee6b6'/%3E%3Crect x='17.1' y='27.8' width='32.2' height='8.3' rx='4.15' fill='%23C2410C'/%3E%3Crect x='14.5' y='38.1' width='34.9' height='8.3' rx='4.15' fill='%230f7360'/%3E%3C/svg%3E">
 </head>
 <body>
   <div class="box">
     <h1>وصلت رسالتك</h1>
     <p>شكرًا — رسالتك وصلت. لو محتاجين نتواصل معاك هنرجع لك على اللي كتبته.</p>
   </div>
-<script src="touchline.js?v=20261216T1630" defer></script>
-<script src="posters.js?v=20261216T1630" defer></script>
+<script src="touchline.js?v=20261217T0210" defer></script>
+<script src="posters.js?v=20261217T0210" defer></script>
 <script id="mk-bfix">(function(){var B=(document.documentElement.getAttribute('data-build')||'').trim();if(!B)return;
 function fix(a){try{var x=new URL(a,location.href);if(x.origin!==location.origin)return;if(/\.(css|js|png|jpe?g|svg|mp4|json|webp|ico|woff2?|txt|xml)$/i.test(x.pathname))return;
 x.searchParams.set('b',B);return x.href}catch(e){return}}
